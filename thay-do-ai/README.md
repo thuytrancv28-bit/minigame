@@ -3,6 +3,7 @@
 Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm thương mại GO!. Khách trò chuyện với một ông đồ hoạt hình. Thầy hỏi tên và điều khách mong cầu, rồi tự tay viết một chữ thư pháp và trao tấm liễn cho khách. Khách có thể chụp ảnh kỷ niệm cùng thầy, kèm khung ảnh có chữ và lời chúc.
 
 - **Bản chạy chính (có AI):** https://claude.ai/artifact/FKGBWJ7DEDmwrUKCEH84h1
+- **Link công khai (GitHub Pages, không cần đăng nhập):** https://thuytrancv28-bit.github.io/minigame/
 - **Bản deploy tĩnh:** thư mục này (`index.html`), chạy trên Render, Netlify hoặc GitHub Pages.
 
 | Màn hình chờ | Trò chuyện | Trao chữ | Ảnh kỷ niệm |
