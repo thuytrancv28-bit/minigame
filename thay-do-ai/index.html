@@ -129,16 +129,17 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);gap:14px}.figure{width:min(320px,74vw)}.panel{max-width:none}.log{max-height:38vh}}
 /* đoạn kết: vuốt râu → bật nhảy chắp tay chúc Tết → mai đào rơi + chú dê chạy ngang */
-.thay.vuot .armL{animation:vuot 1.5s ease-in-out both}
-@keyframes vuot{0%{transform:none}20%{transform:translate(8px,-34px) rotate(-66deg)}40%{transform:translate(4px,-6px) rotate(-56deg)}58%{transform:translate(8px,-34px) rotate(-66deg)}78%{transform:translate(4px,-6px) rotate(-56deg)}100%{transform:rotate(-60deg)}}
+.thay .poseVuot,.thay .poseChap{display:none}
+.thay.vuot .poseVuot,.thay.vui .poseChap{display:inline}
+.thay.vuot .armL,.thay.vui .armL,.thay.vui .armR{visibility:hidden}
+.thay .cang{transform-box:view-box;transform-origin:121px 283px}
+.thay.vuot .cang{animation:vuot 1.5s ease-in-out both}
+@keyframes vuot{0%{transform:rotate(38deg)}18%{transform:rotate(-3deg)}38%{transform:rotate(20deg)}56%{transform:rotate(-3deg)}76%{transform:rotate(20deg)}100%{transform:rotate(4deg)}}
 .thay.vuot .nodder{animation:gatgu 1.5s ease-in-out}
 @keyframes gatgu{25%,65%{transform:translateY(4px) rotate(-2deg)}45%,85%{transform:translateY(-1px) rotate(1.5deg)}}
 .thay.vuot .lid,.thay.vui .lid{animation:none;transform:scaleY(.55)}
-.thay.vui .armL{animation:none;transform:rotate(-60deg)}
-.thay.vui .armR{animation:none;transition:transform .25s ease-out;transform:rotate(58deg)}
-.thay.vui .brush{opacity:0}
 .thay.vui .m-in{transform:scaleY(1.1)}
-.thay.vui .body,.thay.vui .armL,.thay.vui .armR{animation-name:nhay;animation-duration:1.5s;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.thay.vui .body,.thay.vui .poseChap{animation-name:nhay;animation-duration:1.5s;animation-timing-function:ease-in-out;animation-fill-mode:both}
 .thay.vui .body{animation-name:nhay,breath;animation-duration:1.5s,4s;animation-iteration-count:1,infinite}
 @keyframes nhay{0%{translate:0 0}12%{translate:0 5px}30%{translate:0 -38px}46%{translate:0 4px}60%{translate:0 -20px}74%{translate:0 2px}86%,100%{translate:0 0}}
 .thay.vui .nodder{animation:vai 1.5s ease-in-out .9s both}
@@ -228,14 +229,33 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05
      <g class="armL">
       <path d="M140 214 Q110 240 102 286 L136 295 Q140 262 160 236Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
       <path d="M102 286 L136 295 L134 301 L100 292Z" fill="#efe6d6"/>
-      <ellipse cx="117" cy="301" rx="15" ry="9" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
+      <g class="handL"><path d="M103 300 Q102 293 110 292 L124 293 Q132 294 133 299 Q133 305 126 307 L109 308 Q103 306 103 300Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/><path d="M120 298 L131 298 M120 302.5 L132 302.5" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M109 293 Q114 287 121 289 Q125 291 122 295 Q117 294 112 296Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/></g>
      </g>
      <g class="armR">
       <path d="M260 214 Q292 240 294 284 L262 293 Q258 262 240 236Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
       <path d="M294 284 L262 293 L263 299 L296 290Z" fill="#efe6d6"/>
       <g class="brush"><line x1="292" y1="234" x2="278" y2="290" stroke="#c9952e" stroke-width="6" stroke-linecap="round"/><line x1="291" y1="240" x2="289" y2="248" stroke="#7a5a1a" stroke-width="6"/><path d="M273 287 L283 290 L272 307Z" fill="#141010"/></g>
       <g class="giftroll"><rect x="258" y="270" width="46" height="15" rx="7.5" fill="#c81d19" stroke="#8e120f"/><rect x="253" y="272" width="7" height="11" rx="2" fill="#d9a53a"/><rect x="302" y="272" width="7" height="11" rx="2" fill="#d9a53a"/></g>
-      <ellipse class="handR" cx="281" cy="293" rx="14" ry="10" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
+      <g class="handR"><path d="M268 289 Q268 282 276 283 L290 285 Q296 287 295 294 Q294 302 286 303 L273 302 Q267 300 268 294Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/><path d="M277 291 L293 291.5 M277 296 L293 296.5" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M269 288 Q275 280 286 283 Q289 285 286 288 Q278 287 272 291Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/></g>
+     </g>
+    <g class="poseVuot" display="none">
+      <path d="M142 212 Q112 232 104 270 Q102 292 120 297 Q134 296 137 282 Q140 256 160 234Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
+      <g class="cang">
+       <path d="M184 238 Q192 229 202 232 Q210 235 209 243 Q213 248 209 254 Q211 261 203 263 L190 263 Q184 257 184 249Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
+       <path d="M200 241 Q206 241 209 244 M200 249 Q206 249 209 254 M199 257 Q203 258 204 262" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/>
+       <path d="M185 238 Q193 230 201 234 Q198 239 189 242Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
+       <path d="M105 282 Q109 299 126 297 L186 265 L178 236 L117 262 Q104 270 105 282Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
+       <path d="M178 236 L186 265 L191 263 L184 234Z" fill="#efe6d6" stroke="#cbbfa8" stroke-width="1"/>
+      </g>
+     </g>
+     <g class="poseChap" display="none">
+      <path d="M200 260 L200 215 Q198 209 194 211 Q190 213 190 220 L189 238 Q184 240 184 248 Q185 255 190 259Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
+      <path d="M200 260 L200 215 Q202 209 206 211 Q210 213 210 220 L211 238 Q216 240 216 248 Q215 255 210 259Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
+      <path d="M195 214 L195.5 233 M205 214 L204.5 233 M190 240 Q194 246 192 254 M210 240 Q206 246 208 254" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M142 212 Q110 236 106 272 Q106 295 128 294 L193 279 L190 252 L150 262 Q156 240 162 232Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
+      <path d="M190 252 L193 279 L199 278 L197 251Z" fill="#efe6d6" stroke="#cbbfa8" stroke-width="1"/>
+      <path d="M258 212 Q290 236 294 272 Q294 295 272 294 L207 279 L210 252 L250 262 Q244 240 238 232Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
+      <path d="M210 252 L207 279 L201 278 L203 251Z" fill="#efe6d6" stroke="#cbbfa8" stroke-width="1"/>
      </g>
     </svg>
    </div>
