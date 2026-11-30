@@ -14,7 +14,7 @@
    PICTURE: ống xăm lớn giữa màn hình, rung theo tay khách; lá xăm giấy đỏ viền vàng
    COLOUR and TYPE: đỏ sơn mài + vàng kim + giấy điều; Giao Long / Playfair Display / Be Vietnam Pro
    LAYOUT: một cột dọc cho điện thoại; trên máy tính căn giữa */
-:root{color-scheme:dark;--bg:#7a0e14;--bg2:#3f0609;--gold:#f2c14e;--gold2:#ffdf8a;--cream:#fbefd5;--paper:#9e1018}
+:root{--fb:#1666b5;--fo:#f37021;--fg:#4cb050;color-scheme:dark;--bg:#7a0e14;--bg2:#3f0609;--gold:#f2c14e;--gold2:#ffdf8a;--cream:#fbefd5;--paper:#9e1018}
 *{box-sizing:border-box;min-width:0}
 html{background:#3f0609;overflow-x:hidden}html,body{min-height:100%}
 body{margin:0;color:var(--cream);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;
@@ -22,6 +22,15 @@ body{margin:0;color:var(--cream);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-
 .app{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));position:relative;z-index:1}
 .top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#f6d9a8;gap:10px}
 .top b{color:var(--gold);font-weight:600}
+.brand{display:flex;flex-direction:column;gap:4px;line-height:1}
+.brand strong{font:700 17px 'Be Vietnam Pro',sans-serif;color:#fff;letter-spacing:.01em}
+.tri{display:flex;height:4px;width:96px;border-radius:2px;overflow:hidden}.tri i{flex:1}.tri i:nth-child(1){background:var(--fb)}.tri i:nth-child(2){background:var(--fo)}.tri i:nth-child(3){background:var(--fg)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fff;color:#7a0e14;font:700 12px 'Be Vietnam Pro',sans-serif}
+.badge em{font-style:normal;color:var(--fo)}
+.chuc{margin:0 0 12px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#f37021,#ff9a4d);box-shadow:0 8px 20px #0004}
+.chuc small{display:block;padding:7px 14px 0;color:#fff3e6;font-size:13px;font-weight:600}
+.chuc p{margin:0;padding:2px 14px 12px;color:#fff;font:600 clamp(18px,4.8vw,21px)/1.4 'Be Vietnam Pro',sans-serif}
+.card::after{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--fb) 0 33.3%,var(--fo) 33.3% 66.6%,var(--fg) 66.6%)}
 .ghost{background:none;border:1px solid #f2c14e66;color:var(--gold);border-radius:999px;padding:6px 14px;font:500 13px 'Be Vietnam Pro',sans-serif;min-height:36px;cursor:pointer}
 main{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;text-align:center}
 h1{font-family:'Giao Long',cursive;font-weight:400;font-size:clamp(54px,15vw,84px);line-height:1;margin:6px 0 0;color:var(--gold2);text-shadow:0 4px 0 #5a0a0e,0 10px 24px #0007}
@@ -40,8 +49,8 @@ h1{font-family:'Giao Long',cursive;font-weight:400;font-size:clamp(54px,15vw,84p
 form{width:100%;display:flex;flex-direction:column;gap:12px}
 .inp{width:100%;font:18px 'Be Vietnam Pro',sans-serif;padding:15px 18px;border-radius:16px;border:1.5px solid #f2c14e88;background:#2a0407bb;color:var(--cream);min-height:58px;text-align:center}
 .inp::placeholder{color:#e8bfa0aa}
-.btn{appearance:none;border:0;border-radius:16px;min-height:58px;padding:14px 24px;font:600 18px 'Be Vietnam Pro',sans-serif;cursor:pointer;background:linear-gradient(#ffd66b,var(--gold));color:#5a0a0e;box-shadow:0 6px 0 #a8761c,0 12px 24px #0005;width:100%}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a8761c}
+.btn{appearance:none;border:0;border-radius:16px;min-height:58px;padding:14px 24px;font:600 18px 'Be Vietnam Pro',sans-serif;cursor:pointer;background:linear-gradient(#ff8d45,var(--fo));color:#fff;box-shadow:0 6px 0 #b24c10,0 12px 24px #0005;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b24c10}
 .btn.alt{background:#ffffff14;color:var(--cream);box-shadow:inset 0 0 0 1.5px #f2c14e88}
 .btn:disabled{opacity:.6}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
@@ -53,7 +62,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
 .age b{color:var(--gold2)}
 .hint{margin:0;font-size:15px;color:#f6d3a6}
 .meter{width:min(260px,70vw);height:10px;border-radius:99px;background:#00000040;overflow:hidden;box-shadow:inset 0 0 0 1px #f2c14e55}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd66b,#fff3c4);transition:width .15s}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fb),var(--fo),var(--fg));transition:width .15s}
 /* lá xăm */
 .card{width:100%;text-align:left;position:relative;border-radius:18px;padding:22px 20px 18px;background:radial-gradient(120% 60% at 50% 0,#c4161c,var(--paper) 60%,#7a0b11);box-shadow:0 24px 50px #000a,inset 0 0 0 2px var(--gold),inset 0 0 0 7px #9e1018,inset 0 0 0 8px #f2c14e99;animation:flip .7s cubic-bezier(.2,.8,.3,1) both}
 @keyframes flip{from{transform:perspective(900px) rotateX(70deg) translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -90,7 +99,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mai" viewBox="0 0 40 40"><g fill="#ffd23f"><circle cx="20" cy="9" r="8"/><circle cx="30.5" cy="16.6" r="8"/><circle cx="26.5" cy="29" r="8"/><circle cx="13.5" cy="29" r="8"/><circle cx="9.5" cy="16.6" r="8"/></g><circle cx="20" cy="20" r="4" fill="#e07a10"/></symbol></svg>
 <div class="app">
- <header class="top"><span><b>FPT Telecom</b> · Xuân Đinh Mùi 2027</span><span id="count"></span></header>
+ <header class="top"><span class="brand"><strong>FPT Telecom</strong><span class="tri"><i></i><i></i><i></i></span></span><span style="display:flex;gap:8px;align-items:center"><span id="count"></span><span class="badge"><em>FTEL30</em> × GO!</span></span></header>
  <main>
   <section id="vStart" class="fade" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px">
    <h1>Lắc quẻ</h1>
@@ -123,7 +132,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
     <p class="giai" id="rGiai"></p>
     <div class="areas" id="rAreas"></div>
     <div class="lucky" id="rLucky"></div>
-    <p class="advice" id="rAdvice"></p>
+    <div class="chuc"><small>FPT Telecom chúc bạn</small><p id="rChuc"></p></div>
     <p class="note">Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán. Chúc bạn năm mới thật vui!</p>
    </article>
    <div class="row">
@@ -134,7 +143,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
    <a class="link" href="../thay-do-ai/">Ghé xin chữ Thầy Đồ AI →</a>
   </section>
  </main>
- <footer class="foot">Mỗi người một quẻ, vui vẻ cả năm · FPT Telecom</footer>
+ <footer class="foot">Mỗi người một quẻ, vui vẻ cả năm · FPT Telecom · FTEL30 × GO!</footer>
 </div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-label="Ảnh lá xăm">
@@ -177,6 +186,7 @@ const QUE=[
  {bac:"Bình An",ten:"Bữa Cơm Ấm",p:["Trong nhà ai cũng an khang","Bữa cơm ấm áp, rộn ràng tiếng vui"],g:"Sức khỏe cả nhà ổn định, không khí gia đình êm vui.",a:"Ăn uống điều độ, ngủ đủ giấc là bùa hộ mệnh tốt nhất."},
  {bac:"Thượng Cát",ten:"Mỗi Ngày Một Chữ",p:["Học thêm một chữ mỗi ngày","Năm sau nhìn lại, đổi thay rõ ràng"],g:"Năm của phát triển bản thân. Những thói quen nhỏ tạo nên thay đổi lớn.",a:"Chọn một kỹ năng mới và theo đuổi đến cuối năm."}
 ];
+const CHUC=["Mai nở trước sân, sóng nhà phủ khắp xa gần.", "Có bạn đồng hành, mạng mạnh việc thành.", "Lộc đầy tay, mạng nhà chạy bay.", "Rễ sâu cây vững, mạng khỏe chẳng ngừng.", "Nhắn tin cho người thương, tín hiệu luôn thông đường.", "Nhà có sóng khỏe, người trong nhà cũng khỏe.", "Học online chẳng lo, điểm cao ăn no.", "Sức khỏe dồi dào, mạng nhà vù vù vào.", "Thuận buồm xuôi gió, mạng nhà chẳng khó.", "Sống chậm thong dong, mạng nhanh khỏi mong.", "Gặp quý nhân giúp sức, kết nối thêm hết mức.", "Năm Mùi no đủ, mạng nhà chẳng ngủ.", "Nhà mới việc mới, mạng mới phơi phới.", "Bạn bè gần xa, gọi một cái là ra.", "Tiền vào như nước, mạng nhà chẳng chậm bước.", "Đi đâu cũng xa, gọi về là thấy nhà.", "Tết này sum vầy, wifi nhà đủ cho cả bầy.", "Gieo hạt chăm chỉ, lộc về đều như wifi.", "Công danh lên cao, mạng nhà mạnh làm sao.", "Cả năm cười tươi, mạng nhà chẳng lười.", "Có người thương nhớ, tin nhắn chẳng lỡ.", "Tin vui tới tấp, mạng nhà chẳng vấp.", "Nhà ấm cơm no, mạng khỏe khỏi lo.", "Học hỏi mỗi ngày, mạng nhanh trí hay."];
 const AREA={
  "Tài lộc":["Tiền vào đều tay, có thêm khoản thưởng bất ngờ.","Thu nhập ổn định, cuối năm dư dả.","Lộc đến từ việc quen, làm đâu chắc đó.","Có cơ hội kiếm thêm từ sở thích riêng.","Chi tiêu khéo, để dành được khoản lớn.","Quý hai và quý bốn là thời điểm lộc vượng."],
  "Công việc":["Được ghi nhận, có cơ hội thăng tiến.","Gặp đồng nghiệp hợp tính, làm việc nhẹ nhàng.","Dự án mới thuận lợi từ những bước đầu.","Học được kỹ năng mới, mở ra hướng đi mới.","Công việc ổn định, áp lực giảm hẳn.","Có người tốt chỉ đường, việc khó hóa dễ."],
@@ -285,7 +295,7 @@ function fill(){
  Object.entries(areas).forEach(([k,v])=>{const d=document.createElement("div");d.className="area";const b=document.createElement("b");b.textContent=k;const s=document.createElement("span");s.textContent=v;d.append(b,s);box.appendChild(d)});
  const lk=$("rLucky");lk.textContent="";
  [["Màu may mắn",color],["Số may mắn",String(num)],["Tháng đẹp",month]].forEach(([a,b])=>{const d=document.createElement("div");const s=document.createElement("small");s.textContent=a;const bb=document.createElement("b");bb.textContent=b;d.append(s,bb);lk.appendChild(d)});
- $("rAdvice").textContent="Lời nhắn: "+q.a;
+ $("rChuc").textContent=CHUC[no-1];
  $("card").style.animation="none";void $("card").offsetWidth;$("card").style.animation="";
 }
 
@@ -293,7 +303,7 @@ function fill(){
 function wrap(x,t,max){const o=[];let l="";for(const w of t.split(" ")){const s=l?l+" "+w:w;if(x.measureText(s).width>max&&l){o.push(l);l=w}else l=s}if(l)o.push(l);return o}
 async function makeImage(){
  try{await Promise.all(['400 120px "Giao Long"','italic 500 40px "Playfair Display"','400 30px "Be Vietnam Pro"','600 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,"Quẻ Đại Cát ạ")))}catch(e){}
- const {no,q,areas,color,num,month}=state.r,W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const {no,q,areas,color,num,month}=state.r,W=1080,H=2400,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  const g=x.createRadialGradient(W/2,300,80,W/2,H/2,1300);g.addColorStop(0,"#a3141c");g.addColorStop(.5,"#7a0e14");g.addColorStop(1,"#3f0609");x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle="rgba(242,193,78,.1)";x.lineWidth=2;for(let i=0;i<=W;i+=90)for(let j=0;j<=H;j+=90){x.beginPath();x.arc(i,j,32,0,7);x.stroke()}
  const cx=70,cy=150,cw=W-140,ch=H-320;
@@ -310,10 +320,13 @@ async function makeImage(){
  y+=20;x.textAlign="left";
  for(const [k,v] of Object.entries(areas)){x.fillStyle="rgba(0,0,0,.16)";x.beginPath();x.roundRect(cx+50,y-40,cw-100,74,16);x.fill();x.fillStyle="#ffdf8a";x.font='600 30px "Be Vietnam Pro"';x.fillText(k,cx+76,y+8);x.fillStyle="#fff";x.font='400 29px "Be Vietnam Pro"';const lines=wrap(x,v,cw-360);x.fillText(lines[0]+(lines.length>1?" "+lines.slice(1).join(" "):""),cx+290,y+8);y+=90}
  y+=10;const lw=(cw-100-40)/3;[["Màu may mắn",color],["Số may mắn",String(num)],["Tháng đẹp",month]].forEach(([a,b],i)=>{const lx=cx+50+i*(lw+20);x.strokeStyle="rgba(242,193,78,.6)";x.lineWidth=2;x.beginPath();x.roundRect(lx,y-34,lw,110,16);x.stroke();x.textAlign="center";x.fillStyle="#f6d3a6";x.font='400 26px "Be Vietnam Pro"';x.fillText(a,lx+lw/2,y+6);x.fillStyle="#fff";x.font='600 32px "Be Vietnam Pro"';x.fillText(b,lx+lw/2,y+52)});
- y+=140;x.textAlign="center";x.fillStyle="#fff3dc";x.font='italic 500 32px "Playfair Display"';wrap(x,"Lời nhắn: "+q.a,cw-140).forEach(l=>{x.fillText(l,W/2,y);y+=44});
+ y+=120;x.textAlign="center";x.font='600 36px "Be Vietnam Pro"';const cl=wrap(x,CHUC[no-1],cw-180);const chh=70+cl.length*50;const og=x.createLinearGradient(cx+50,y,cx+cw-50,y+chh);og.addColorStop(0,"#f37021");og.addColorStop(1,"#ff9a4d");x.fillStyle=og;x.beginPath();x.roundRect(cx+50,y-10,cw-100,chh,22);x.fill();x.fillStyle="#fff3e6";x.font='600 26px "Be Vietnam Pro"';x.fillText("FPT Telecom chúc bạn",W/2,y+30);x.fillStyle="#fff";x.font='600 36px "Be Vietnam Pro"';cl.forEach((l,i)=>x.fillText(l,W/2,y+80+i*50));y+=chh+20;
  y+=24;x.fillStyle="#f3c7a1";x.font='italic 400 25px "Be Vietnam Pro"';wrap(x,"Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán.",cw-140).forEach((l,i)=>x.fillText(l,W/2,y+i*34));
  const endY=y+90;
- x.fillStyle="#f2c14e";x.font='600 30px "Be Vietnam Pro"';x.fillText("Lắc quẻ đầu năm · FPT Telecom · Xuân Đinh Mùi 2027",W/2,H-70);
+ const sw=360,sx=W/2-sw/2;[["#1666b5",0],["#f37021",1],["#4cb050",2]].forEach(([c,i])=>{x.fillStyle=c;x.fillRect(sx+i*sw/3,H-118,sw/3,8)});
+ x.fillStyle="#ffffff";x.font='700 40px "Be Vietnam Pro"';x.fillText("FPT Telecom",W/2,H-140);
+ x.fillStyle="#f2c14e";x.font='600 28px "Be Vietnam Pro"';x.fillText("FTEL30 × GO! · Lắc quẻ đầu năm Đinh Mùi 2027",W/2,H-60);
+ x.fillStyle="#1666b5";x.fillRect(cx+40,cy+ch-28,(cw-80)/3,8);x.fillStyle="#f37021";x.fillRect(cx+40+(cw-80)/3,cy+ch-28,(cw-80)/3,8);x.fillStyle="#4cb050";x.fillRect(cx+40+2*(cw-80)/3,cy+ch-28,(cw-80)/3,8);
  const gap=Math.max(0,(cy+ch)-endY-40);if(gap>0){const o=document.createElement("canvas");o.width=W;o.height=H-gap;const ox=o.getContext("2d");ox.drawImage(c,0,0,W,endY,0,0,W,endY);ox.drawImage(c,0,endY+gap,W,H-endY-gap,0,endY,W,H-endY-gap);return o}
  return c;
 }

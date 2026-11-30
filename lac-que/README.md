@@ -14,7 +14,8 @@
    - lời "Gửi [tên] · Sinh ngày [dd/mm/yyyy]" và hai câu thơ lục bát;
    - dòng **"Tuổi [can chi] gặp năm Đinh Mùi 2027"**, có lời riêng cho từng con giáp, tất cả đều là ý tốt (Hợi, Mão hợp năm Mùi theo tam hợp; Ngọ hợp theo lục hợp);
    - lời giải chung, rồi lời giải riêng cho 5 mặt: Tài lộc, Công việc, Gia đạo, Tình duyên, Sức khỏe;
-   - màu may mắn, số may mắn, tháng đẹp và một lời nhắn;
+   - màu may mắn, số may mắn, tháng đẹp;
+   - khung cam **"FPT Telecom chúc bạn"** với một câu chúc có vần, kiểu câu nói cửa miệng ngày Tết, lồng ý kết nối. Ví dụ: *"Tiền vào như nước, mạng nhà chẳng chậm bước."*, *"Nhà có sóng khỏe, người trong nhà cũng khỏe."*;
    - ghi chú: *Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán.*
 4. Các nút tiếp theo:
    - **Lưu lá xăm:** ảnh dọc 1080×1920, có nút **Tải ảnh về**. Trên điện thoại có thêm nút **Chia sẻ ảnh** để gửi thẳng qua Zalo hoặc Facebook.
@@ -27,6 +28,12 @@
 - **Số may mắn** được tính từ ngày sinh. Lời giải cho 5 mặt, màu và tháng may mắn được chọn ngẫu nhiên từ các danh sách câu viết sẵn, nên hai người cùng rút một quẻ vẫn nhận lá xăm khác nhau.
 - Muốn sửa nội dung, sửa các mảng `QUE`, `AREA`, `COLORS`, `MONTHS` và object `CHI_MSG` (lời theo tuổi) trong `index.html`.
 - Năm âm lịch được tính bằng lịch âm có sẵn trong trình duyệt (`Intl.DateTimeFormat` với lịch `chinese`). Nếu trình duyệt không hỗ trợ, game dùng năm dương lịch.
+
+## Nhận diện FPT
+- Đầu trang có chữ **FPT Telecom** kèm vạch 3 màu xanh dương, cam, xanh lá, và huy hiệu **FTEL30 × GO!**.
+- Nút chính màu cam FPT; thanh năng lượng khi lắc chạy 3 màu FPT.
+- Lá xăm có viền dưới 3 màu FPT. Ảnh lưu về máy có chữ FPT Telecom, vạch 3 màu và dòng *FTEL30 × GO!*.
+- Nội dung chính vẫn giữ chất Tết. Mỗi quẻ chỉ có **một** câu chúc mang màu FPT (mảng `CHUC` trong `index.html`).
 
 ## Kỹ thuật
 - Toàn bộ game nằm trong một file `index.html` khoảng 105 KB, không cần máy chủ.
