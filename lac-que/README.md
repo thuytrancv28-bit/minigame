@@ -1,0 +1,35 @@
+# Lắc quẻ đầu năm – Booth Tết FTEL30 × GO! (Xuân Đinh Mùi 2027)
+
+**Chơi ngay:** https://thuytrancv28-bit.github.io/minigame/lac-que/
+
+| Màn hình đầu | Lá xăm | Ảnh lưu về máy |
+|---|---|---|
+| ![](docs/man-hinh-dau.png) | ![](docs/la-xam.png) | ![](docs/anh-la-xam.png) |
+
+## Cách chơi
+1. Nhập tên, bấm **Bắt đầu lắc quẻ**. Trên iPhone và iPad, máy sẽ hỏi quyền dùng cảm biến chuyển động; khách bấm **Cho phép**.
+2. **Lắc điện thoại.** Ống xăm rung, có tiếng lạch cạch, thanh năng lượng đầy dần. Trên máy tính hoặc máy không có cảm biến, khách chạm và giữ vào ống xăm, hoặc bấm nút **Hoặc chạm vào đây để lắc**.
+3. Một que xăm bật ra, điện thoại rung nhẹ, tiếng chuông vang lên. Lá xăm hiện ra gồm:
+   - số quẻ, mức quẻ (Đại Cát, Thượng Cát, Trung Cát hoặc Bình An), tên quẻ viết bằng font thư pháp Giao Long;
+   - lời "Gửi [tên] · Năm Đinh Mùi 2027" và hai câu thơ lục bát;
+   - lời giải chung, rồi lời giải riêng cho 5 mặt: Tài lộc, Công việc, Gia đạo, Tình duyên, Sức khỏe;
+   - màu may mắn, số may mắn, tháng đẹp và một lời nhắn;
+   - ghi chú: *Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán.*
+4. Các nút tiếp theo:
+   - **Lưu lá xăm:** ảnh dọc 1080×1920, có nút **Tải ảnh về**. Trên điện thoại có thêm nút **Chia sẻ ảnh** để gửi thẳng qua Zalo hoặc Facebook.
+   - **Lắc quẻ khác:** lắc lại, không bao giờ ra trùng quẻ vừa nhận.
+   - **Người tiếp theo:** quay về màn hình đầu. Nếu 2 phút không ai chạm vào, game cũng tự quay về.
+   - Link **Ghé xin chữ Thầy Đồ AI** dẫn sang game Thầy Đồ trong cùng repo.
+
+## Nội dung
+- **24 quẻ, tất cả đều là quẻ tốt**, để không khách nào nhận quẻ xấu ngày đầu năm. Mỗi quẻ có 2 câu lục bát đúng vần, lời giải và lời nhắn.
+- Lời giải cho 5 mặt, màu, số và tháng may mắn được chọn ngẫu nhiên từ các danh sách câu viết sẵn, nên hai người cùng rút một quẻ vẫn nhận lá xăm khác nhau.
+- Muốn sửa nội dung, sửa các mảng `QUE`, `AREA`, `COLORS`, `MONTHS` trong `index.html`.
+
+## Kỹ thuật
+- Toàn bộ game nằm trong một file `index.html` khoảng 105 KB, không cần máy chủ.
+- **Nhận cú lắc:** dùng sự kiện `devicemotion`. Mỗi cú giật mạnh (độ thay đổi gia tốc lớn hơn 7) cộng điểm vào thanh năng lượng; đầy thanh là ra quẻ. iOS 13 trở lên phải xin quyền bằng `DeviceMotionEvent.requestPermission()` ngay trong cú bấm "Bắt đầu".
+- **Âm thanh:** tiếng que xăm va nhau và tiếng chuông đều được tạo bằng Web Audio, không cần file âm thanh.
+- **Font Giao Long:** bản rút gọn nhúng trong file. Xem lưu ý bản quyền trong [README của Thầy Đồ AI](../thay-do-ai/README.md#8-lưu-ý-bản-quyền).
+- Cảm biến chuyển động chỉ hoạt động khi trang chạy qua `https` (GitHub Pages đáp ứng điều này).
+- Game đếm số quẻ đã rút trong ngày và lưu ngay trên máy (localStorage).
