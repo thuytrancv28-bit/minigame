@@ -181,6 +181,7 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05
       <radialGradient id="gSkin" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f8d9b8"/><stop offset=".65" stop-color="#eab78d"/><stop offset="1" stop-color="#d29a6f"/></radialGradient>
       <linearGradient id="gRobe" x1="0" x2="1"><stop offset="0" stop-color="#171a24"/><stop offset=".45" stop-color="#2f3548"/><stop offset="1" stop-color="#141720"/></linearGradient>
       <linearGradient id="gSleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3245"/><stop offset="1" stop-color="#161922"/></linearGradient>
+      <linearGradient id="gHand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d8b6"/><stop offset=".6" stop-color="#ecbb92"/><stop offset="1" stop-color="#d9a079"/></linearGradient>
       <linearGradient id="gBeard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd8d0"/></linearGradient>
       <linearGradient id="gTurban" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b3b"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
       <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93421f"/><stop offset="1" stop-color="#57220d"/></linearGradient>
@@ -229,33 +230,48 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05
      <g class="armL">
       <path d="M140 214 Q110 240 102 286 L136 295 Q140 262 160 236Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
       <path d="M102 286 L136 295 L134 301 L100 292Z" fill="#efe6d6"/>
-      <g class="handL"><path d="M103 300 Q102 293 110 292 L124 293 Q132 294 133 299 Q133 305 126 307 L109 308 Q103 306 103 300Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/><path d="M120 298 L131 298 M120 302.5 L132 302.5" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M109 293 Q114 287 121 289 Q125 291 122 295 Q117 294 112 296Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/></g>
+      <g class="handL">
+       <path d="M101 300 C100 294 106 290 114 290 C123 289 130 291 134 295 C137 298 136 303 132 305 C127 308 117 308 109 307 C104 306 101 304 101 300Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+       <path d="M123 291 C128 292 132 294 134 297 M124 300.5 C128 300.5 131 301 134 302 M122 304.5 C126 305 129 305.5 131 305.5" stroke="#a8714f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+       <path d="M119 292 C121 297 121 302 119 306" stroke="#a8714f" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".6"/>
+       <path d="M104 304 C109 309 118 310 123 307 C118 305 110 304 104 304Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+      </g>
      </g>
      <g class="armR">
       <path d="M260 214 Q292 240 294 284 L262 293 Q258 262 240 236Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
       <path d="M294 284 L262 293 L263 299 L296 290Z" fill="#efe6d6"/>
       <g class="brush"><line x1="292" y1="234" x2="278" y2="290" stroke="#c9952e" stroke-width="6" stroke-linecap="round"/><line x1="291" y1="240" x2="289" y2="248" stroke="#7a5a1a" stroke-width="6"/><path d="M273 287 L283 290 L272 307Z" fill="#141010"/></g>
       <g class="giftroll"><rect x="258" y="270" width="46" height="15" rx="7.5" fill="#c81d19" stroke="#8e120f"/><rect x="253" y="272" width="7" height="11" rx="2" fill="#d9a53a"/><rect x="302" y="272" width="7" height="11" rx="2" fill="#d9a53a"/></g>
-      <g class="handR"><path d="M268 289 Q268 282 276 283 L290 285 Q296 287 295 294 Q294 302 286 303 L273 302 Q267 300 268 294Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/><path d="M277 291 L293 291.5 M277 296 L293 296.5" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M269 288 Q275 280 286 283 Q289 285 286 288 Q278 287 272 291Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/></g>
+      <g class="handR">
+       <path d="M268 291 C267 285 272 282 279 282 C287 282 293 284 295 289 C297 294 296 300 292 303 C287 306 279 306 273 304 C269 302 268 297 268 291Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+       <path d="M275 290.5 C281 289.5 288 289.5 294.5 291 M275 295.5 C281 295 288 295.5 295 297 M276 300.5 C282 300.5 287 301 292 302" stroke="#a8714f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+       <path d="M269 289 C272 282 281 280 288 283 C286 287 279 288 273 292 C271 292 269 291 269 289Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+       <path d="M276 302 C281 304 287 304 291 302.5" fill="#b9805c" opacity=".35"/>
+      </g>
      </g>
     <g class="poseVuot" display="none">
-      <path d="M142 212 Q112 232 104 270 Q102 292 120 297 Q134 296 137 282 Q140 256 160 234Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
+      <path d="M146 210 C124 220 109 244 106 270 C104 287 112 297 124 297 C133 296 137 287 139 276 C142 258 150 242 162 229Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M116 250 C114 262 114 274 118 284" stroke="#4a5270" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
       <g class="cang">
-       <path d="M184 238 Q192 229 202 232 Q210 235 209 243 Q213 248 209 254 Q211 261 203 263 L190 263 Q184 257 184 249Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
-       <path d="M200 241 Q206 241 209 244 M200 249 Q206 249 209 254 M199 257 Q203 258 204 262" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/>
-       <path d="M185 238 Q193 230 201 234 Q198 239 189 242Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
-       <path d="M105 282 Q109 299 126 297 L186 265 L178 236 L117 262 Q104 270 105 282Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
-       <path d="M178 236 L186 265 L191 263 L184 234Z" fill="#efe6d6" stroke="#cbbfa8" stroke-width="1"/>
+       <path d="M181 239 C186 231 196 230 203 233 C209 236 211 241 209.5 245 C212.5 248.5 212.5 253 209.5 256 C211.5 260 208.5 264.5 203 265 C196 266 189 264 184 260 C180 253 179 245 181 239Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+       <path d="M201.5 236.5 C205.5 238.5 208 241.5 208.5 245 M201.5 247 C206 248 208.5 250.5 209 254.5 M200.5 256.5 C204.5 258 206.5 260.5 206.5 263.5" stroke="#a8714f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+       <path d="M197 236 C199 245 199 255 197 263" stroke="#a8714f" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".5"/>
+       <path d="M186 234 C190 227.5 197.5 227 200.5 231.5 C196.5 233.5 191.5 235.5 187 237.5Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+       <path d="M107 286 C108 298 121 301 133 297 C151 290 169 279 185 268 C188 259 186 247 181 240 C163 248 141 259 123 267 C112 272 106 278 107 286Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M181 240 C186 247 188 259 185 268 L189.5 266.5 C192 258 190.5 246 185.5 237.5Z" fill="#e6dcc8" stroke="#a89c84" stroke-width=".8"/>
+       <path d="M121 289 C139 284 158 275 174 264 M128 271 C134 276 136 282 135 289" stroke="#4a5270" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
       </g>
      </g>
      <g class="poseChap" display="none">
-      <path d="M200 260 L200 215 Q198 209 194 211 Q190 213 190 220 L189 238 Q184 240 184 248 Q185 255 190 259Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
-      <path d="M200 260 L200 215 Q202 209 206 211 Q210 213 210 220 L211 238 Q216 240 216 248 Q215 255 210 259Z" fill="url(#gSkin)" stroke="#9b6a4c" stroke-width="1.2"/>
-      <path d="M195 214 L195.5 233 M205 214 L204.5 233 M190 240 Q194 246 192 254 M210 240 Q206 246 208 254" stroke="#9b6a4c" stroke-width="1" fill="none" stroke-linecap="round"/>
-      <path d="M142 212 Q110 236 106 272 Q106 295 128 294 L193 279 L190 252 L150 262 Q156 240 162 232Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
-      <path d="M190 252 L193 279 L199 278 L197 251Z" fill="#efe6d6" stroke="#cbbfa8" stroke-width="1"/>
-      <path d="M258 212 Q290 236 294 272 Q294 295 272 294 L207 279 L210 252 L250 262 Q244 240 238 232Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2"/>
-      <path d="M210 252 L207 279 L201 278 L203 251Z" fill="#efe6d6" stroke="#cbbfa8" stroke-width="1"/>
+      <g transform="translate(200 262) scale(1.22) translate(-200 -270)"><path d="M200 210 C204.5 210 207.5 214 208 220 L209.5 236 C213 239 214.5 244 214 249 C213.5 255 210.5 259.5 206.5 263 L193.5 263 C189.5 259.5 186.5 255 186 249 C185.5 244 187 239 190.5 236 L192 220 C192.5 214 195.5 210 200 210Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M200 212 L200 262" stroke="#9b6a4c" stroke-width="1.1" fill="none"/>
+      <path d="M196.2 215 C195.8 222 195.8 229 196.4 235 M203.8 215 C204.2 222 204.2 229 203.6 235 M189.5 241 C190.5 246 191.5 250 193.5 254 M210.5 241 C209.5 246 208.5 250 206.5 254" stroke="#a8714f" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M197.6 232 C199 232 199.6 234.5 199.6 237.5 L199.6 257 C199.6 260 197 261 195 259 C192.6 255 192.3 244 194.6 235.5 C195.3 233.3 196.3 232 197.6 232Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M202.4 232 C201 232 200.4 234.5 200.4 237.5 L200.4 257 C200.4 260 203 261 205 259 C207.4 255 207.7 244 205.4 235.5 C204.7 233.3 203.7 232 202.4 232Z" fill="url(#gHand)" stroke="#9b6a4c" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M195.8 236.2 C196.6 234.6 198.6 234.4 199.3 236 M204.2 236.2 C203.4 234.6 201.4 234.4 200.7 236" stroke="#b07a58" stroke-width=".9" fill="none"/>
+      <path d="M197 211.5 C198.5 210.6 201.5 210.6 203 211.5" stroke="#fff" stroke-width="1.2" fill="none" opacity=".5"/></g>
+      <path d="M 146 210 C 124 222 109 246 107 271 C 106 287 115 295 129 294 C 150 292 172 284 193 277 C 195.5 268 195.5 257 192 248 C 176 252 162 255 152 257 C 153 245 157 236 164 228 Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2" stroke-linejoin="round"/><path d="M 192 248 C 195.5 257 195.5 268 193 277 L 195.6 276.5 C 198 267 198 256 194.6 247.6 Z" fill="#e6dcc8" stroke="#a89c84" stroke-width=".8"/><path d="M 117 255 C 116 266 118 276 124 284 M 131 289 C 149 287 167 282 184 275 M 152 258 C 150 266 151 272 154 278" stroke="#4a5270" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M 254 210 C 276 222 291 246 293 271 C 294 287 285 295 271 294 C 250 292 228 284 207 277 C 204.5 268 204.5 257 208 248 C 224 252 238 255 248 257 C 247 245 243 236 236 228 Z" fill="url(#gSleeve)" stroke="#0b0c11" stroke-width="2" stroke-linejoin="round"/><path d="M 208 248 C 204.5 257 204.5 268 207 277 L 204.4 276.5 C 202 267 202 256 205.4 247.6 Z" fill="#e6dcc8" stroke="#a89c84" stroke-width=".8"/><path d="M 283 255 C 284 266 282 276 276 284 M 269 289 C 251 287 233 282 216 275 M 248 258 C 250 266 249 272 246 278" stroke="#4a5270" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
      </g>
     </svg>
    </div>
