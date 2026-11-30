@@ -8,7 +8,10 @@
 
 ## Cách chơi
 1. Nhập tên và **ngày tháng năm sinh (dương lịch)**, bấm **Bắt đầu lắc quẻ**. Game tự đổi sang năm âm lịch, có tính mốc Tết (sinh 20/01/1999 là tuổi Mậu Dần), rồi ra tuổi can chi. Trên iPhone và iPad, máy sẽ hỏi quyền dùng cảm biến chuyển động; khách bấm **Cho phép**.
-2. **Lắc điện thoại.** Ống xăm rung, có tiếng lạch cạch, thanh năng lượng đầy dần. Trên máy tính hoặc máy không có cảm biến, khách chạm và giữ vào ống xăm, hoặc bấm nút **Hoặc chạm vào đây để lắc**.
+2. **Lắc điện thoại liên tục, cộng dồn đủ 6 giây** thì mới ra quẻ. Lắc nhẹ cũng được tính.
+   - Ngừng lắc thì đồng hồ dừng (không tụt về 0); màn hình hiện "Đã lắc 3/6 giây. Lắc tiếp nhé!". Trong lúc lắc, màn hình đếm "Còn X giây".
+   - Ở các mốc 1,5 / 3 / 4,5 giây có lời nhắc hồi hộp và máy rung nhẹ. Tiếng lạch cạch chạy suốt lúc lắc.
+   - Trên máy tính hoặc máy không có cảm biến, khách **nhấn giữ** ống xăm hoặc nút **Hoặc nhấn giữ vào đây để lắc** đủ 6 giây.
 3. Một que xăm bật ra, điện thoại rung nhẹ, tiếng chuông vang lên. Lá xăm hiện ra gồm:
    - số quẻ, mức quẻ (Đại Cát, Thượng Cát, Trung Cát hoặc Bình An), tên quẻ viết bằng font thư pháp Giao Long;
    - lời "Gửi [tên] · Sinh ngày [dd/mm/yyyy]" và hai câu thơ lục bát;
@@ -37,7 +40,7 @@
 
 ## Kỹ thuật
 - Toàn bộ game nằm trong một file `index.html` khoảng 105 KB, không cần máy chủ.
-- **Nhận cú lắc:** dùng sự kiện `devicemotion`. Mỗi cú giật mạnh (độ thay đổi gia tốc lớn hơn 7) cộng điểm vào thanh năng lượng; đầy thanh là ra quẻ. iOS 13 trở lên phải xin quyền bằng `DeviceMotionEvent.requestPermission()` ngay trong cú bấm "Bắt đầu".
+- **Nhận cú lắc:** dùng sự kiện `devicemotion`. Khi vector gia tốc giữa hai lần đọc liên tiếp thay đổi hơn 4 m/s², game coi là đang lắc. Thời gian đang lắc được cộng dồn tới `NEED = 6000` ms thì ra quẻ. iOS 13 trở lên phải xin quyền bằng `DeviceMotionEvent.requestPermission()` ngay trong cú bấm "Bắt đầu".
 - **Âm thanh:** tiếng que xăm va nhau và tiếng chuông đều được tạo bằng Web Audio, không cần file âm thanh.
 - **Font Giao Long:** bản rút gọn nhúng trong file. Xem lưu ý bản quyền trong [README của Thầy Đồ AI](../thay-do-ai/README.md#8-lưu-ý-bản-quyền).
 - Cảm biến chuyển động chỉ hoạt động khi trang chạy qua `https` (GitHub Pages đáp ứng điều này).

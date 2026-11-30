@@ -61,6 +61,8 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
 .age{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f2c14e22;border:1px solid #f2c14e66;color:#fff3dc;text-align:center}
 .age b{color:var(--gold2)}
 .hint{margin:0;font-size:15px;color:#f6d3a6}
+.left{margin:-6px 0 0;min-height:1.4em;font:600 18px "Be Vietnam Pro",sans-serif;color:var(--gold2)}
+#tapShake{user-select:none;-webkit-user-select:none;touch-action:none}
 .meter{width:min(260px,70vw);height:10px;border-radius:99px;background:#00000040;overflow:hidden;box-shadow:inset 0 0 0 1px #f2c14e55}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fb),var(--fo),var(--fg));transition:width .15s}
 /* lá xăm */
@@ -118,8 +120,9 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
    <p class="sub" id="shakeTitle"></p>
    <div class="tube" id="tube" role="button" tabindex="0" aria-label="Chạm để lắc ống xăm"></div>
    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-   <p class="hint" id="shakeHint">Cầm chắc điện thoại và lắc mạnh vài cái</p>
-   <button class="btn alt" type="button" id="tapShake">Hoặc chạm vào đây để lắc</button>
+   <p class="hint" id="shakeHint"></p>
+   <p class="left" id="shakeLeft" aria-live="polite"></p>
+   <button class="btn alt" type="button" id="tapShake">Hoặc nhấn giữ vào đây để lắc</button>
   </section>
 
   <section id="vResult" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
@@ -252,33 +255,42 @@ $("nameForm").onsubmit=async e=>{
  startShake();
 };
 function startShake(){
- power=0;done=false;$("meter").style.width="0";$("tube").classList.remove("out","shake");
- $("shakeTitle").textContent=`${state.name} (tuổi ${state.cc}) ơi, nghĩ về điều bạn mong cho năm 2027, rồi lắc thật mạnh nhé!`;
- $("shakeHint").textContent=state.motion?"Cầm chắc điện thoại và lắc mạnh vài cái":"Chạm và giữ vào ống xăm, hoặc bấm nút bên dưới";
+ power=0;acc=0;mile=0;holding=false;done=false;$("shakeLeft").textContent="";$("meter").style.width="0";$("tube").classList.remove("out","shake");
+ $("shakeTitle").textContent=`${state.name} (tuổi ${state.cc}) ơi, nghĩ về điều bạn mong cho năm 2027, rồi lắc liên tục 6 giây nhé!`;
+ $("shakeHint").textContent=state.motion?"Cầm chắc máy, lắc nhẹ cũng được":"Nhấn giữ ống xăm hoặc nút bên dưới đủ 6 giây";
  show("vShake");armIdle();
 }
-let stopT=null,lastClack=0;
-function addPower(v){
- if(done)return;power=Math.min(100,power+v);$("meter").style.width=power+"%";
- const tb=$("tube");tb.classList.add("shake");clearTimeout(stopT);stopT=setTimeout(()=>tb.classList.remove("shake"),260);
- const now=performance.now();if(now-lastClack>70){clack();lastClack=now}
- if(power>=100)reveal();
+/* lắc đủ NEED ms (cộng dồn thời gian đang lắc) mới ra quẻ */
+const NEED=6000;let acc=0,lastActive=0,lastClack=0,tick=null,holding=false,mile=0;
+const MILES=[[1500,"Lắc tiếp nào…"],[3000,"Ống xăm đang nóng lên…"],[4500,"Sắp ra rồi, lắc thêm chút nữa!"]];
+function active(){lastActive=performance.now();if(!tick)loop()}
+function loop(){
+ clearInterval(tick);let prev=performance.now();
+ tick=setInterval(()=>{
+  const now=performance.now(),dt=now-prev;prev=now;
+  if($("vShake").hidden||done){clearInterval(tick);tick=null;return}
+  const on=holding||now-lastActive<300,tb=$("tube");
+  tb.classList.toggle("shake",on);
+  if(on){acc=Math.min(NEED,acc+dt);if(now-lastClack>80){clack();lastClack=now}}
+  power=acc/NEED*100;$("meter").style.width=power+"%";
+  const left=Math.ceil((NEED-acc)/1000);
+  while(mile<MILES.length&&acc>=MILES[mile][0]){$("shakeHint").textContent=MILES[mile][1];try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}mile++}
+  $("shakeLeft").textContent=acc>=NEED?"":on?`Còn ${left} giây`:`Đã lắc ${Math.floor(acc/1000)}/${NEED/1000} giây. Lắc tiếp nhé!`;
+  if(acc>=NEED){clearInterval(tick);tick=null;reveal()}
+ },50);
 }
-let lastMag=0;
+let pv=null;
 window.addEventListener("devicemotion",e=>{
  if($("vShake").hidden||done)return;const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;
- const m=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2),d=Math.abs(m-lastMag);lastMag=m;
- if(d>7)addPower(Math.min(14,d*.9));
+ const v=[a.x||0,a.y||0,a.z||0];if(pv){const d=Math.hypot(v[0]-pv[0],v[1]-pv[1],v[2]-pv[2]);if(d>4)active()}pv=v;
 });
-let holdT=null;
-function holdStart(e){e.preventDefault();audioInit();clearInterval(holdT);addPower(9);holdT=setInterval(()=>addPower(7),120)}
-function holdEnd(){clearInterval(holdT)}
-$("tube").addEventListener("pointerdown",holdStart);["pointerup","pointerleave","pointercancel"].forEach(ev=>$("tube").addEventListener(ev,holdEnd));
-$("tube").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();addPower(20)}});
-$("tapShake").onclick=()=>{audioInit();let k=0;const t=setInterval(()=>{addPower(9);if(++k>=12||done)clearInterval(t)},110)};
+function holdStart(e){if(e.cancelable)e.preventDefault();audioInit();holding=true;active()}
+function holdEnd(){holding=false;lastActive=0}
+["tube","tapShake"].forEach(id=>{const el=$(id);el.addEventListener("pointerdown",holdStart);["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,holdEnd));el.addEventListener("contextmenu",e=>e.preventDefault())});
+$("tube").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();holding=true;active();clearTimeout(window.__kt);window.__kt=setTimeout(holdEnd,400)}});
 
 function reveal(){
- done=true;clearInterval(holdT);const tb=$("tube");tb.classList.remove("shake");tb.classList.add("out");
+ done=true;holding=false;const tb=$("tube");tb.classList.remove("shake");tb.classList.add("out");
  try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
  let no;do{no=Math.floor(Math.random()*QUE.length)}while(no===lastNo&&QUE.length>1);lastNo=no;
  const q=QUE[no],areas={};Object.keys(AREA).forEach(k=>areas[k]=pick(AREA[k]));
