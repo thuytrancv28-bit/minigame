@@ -45,6 +45,12 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
 .btn.alt{background:#ffffff14;color:var(--cream);box-shadow:inset 0 0 0 1.5px #f2c14e88}
 .btn:disabled{opacity:.6}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.dob{text-align:left;font-size:15px;color:#fde3b5;margin:4px 2px -4px}
+.dobrow{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:8px}
+.dobrow .inp{padding:12px 8px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
+.err{margin:0;color:#ffd0c4;font-size:15px}
+.age{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f2c14e22;border:1px solid #f2c14e66;color:#fff3dc;text-align:center}
+.age b{color:var(--gold2)}
 .hint{margin:0;font-size:15px;color:#f6d3a6}
 .meter{width:min(260px,70vw);height:10px;border-radius:99px;background:#00000040;overflow:hidden;box-shadow:inset 0 0 0 1px #f2c14e55}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd66b,#fff3c4);transition:width .15s}
@@ -91,7 +97,10 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
    <p class="sub">Đầu năm lắc một quẻ, xem năm Đinh Mùi 2027 của bạn có gì vui.</p>
    <div class="tube" id="tube0" aria-hidden="true"></div>
    <form id="nameForm" autocomplete="off">
-    <input class="inp" id="name" maxlength="24" placeholder="Nhập tên của bạn" aria-label="Tên của bạn" enterkeyhint="go">
+    <input class="inp" id="name" maxlength="24" placeholder="Nhập tên của bạn" aria-label="Tên của bạn" enterkeyhint="next">
+    <label class="dob" for="dob">Ngày sinh (dương lịch)</label>
+    <div class="dobrow"><select class="inp" id="dd" aria-label="Ngày sinh"></select><select class="inp" id="mm" aria-label="Tháng sinh"></select><select class="inp" id="yy" aria-label="Năm sinh"></select></div>
+    <p class="err" id="err" hidden></p>
     <button class="btn" type="submit">Bắt đầu lắc quẻ</button>
    </form>
   </section>
@@ -110,6 +119,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
     <h2 id="rTitle"></h2>
     <p class="to" id="rTo"></p>
     <p class="poem"><span id="rP1"></span><span id="rP2"></span></p>
+    <p class="age" id="rAge"></p>
     <p class="giai" id="rGiai"></p>
     <div class="areas" id="rAreas"></div>
     <div class="lucky" id="rLucky"></div>
@@ -177,6 +187,16 @@ const AREA={
 const COLORS=["Đỏ son","Vàng kim","Xanh ngọc","Hồng đào","Trắng ngà","Tím mộng mơ","Cam đất","Xanh lá"];
 const MONTHS=["Tháng Giêng","Tháng 2","Tháng 3","Tháng 4","Tháng 5","Tháng 6","Tháng 7","Tháng 8","Tháng 9","Tháng 10","Tháng 11","Tháng Chạp"];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const CAN=["Canh","Tân","Nhâm","Quý","Giáp","Ất","Bính","Đinh","Mậu","Kỷ"];
+const CHI=["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"];
+const CHI_MSG={"Tý":"chăm chỉ tích lũy, cuối năm thành quả rõ ràng.","Sửu":"kiên trì từng bước, ruộng nhà đầy lúa chín.","Dần":"mạnh dạn bứt phá, nhiều cơ hội mới mở ra.","Mão":"tam hợp Hợi – Mão – Mùi, quý nhân giúp đỡ khắp nơi.","Thìn":"tài năng được ghi nhận, như rồng gặp mây.","Tỵ":"khéo léo, linh hoạt, làm đâu được đó.","Ngọ":"lục hợp Ngọ – Mùi, mọi việc thuận buồm xuôi gió.","Mùi":"năm của chính mình, hãy tự tặng một khởi đầu thật đẹp.","Thân":"lanh lợi sáng tạo, ý tưởng mới mang lại lộc.","Dậu":"chăm chút việc nhỏ, gặt hái việc lớn.","Tuất":"thật thà, được tin tưởng, bạn bè quý mến.","Hợi":"tam hợp Hợi – Mão – Mùi, no đủ và an vui."};
+function lunarYear(d){try{const p=new Intl.DateTimeFormat("en-u-ca-chinese",{year:"numeric"}).formatToParts(d);const r=p.find(x=>x.type==="relatedYear");if(r&&+r.value>1800)return +r.value}catch(e){}return d.getFullYear()}
+function canChi(y){return CAN[y%10]+" "+CHI[y%12]}
+(()=>{const dd=$("dd"),mm=$("mm"),yy=$("yy"),now=new Date().getFullYear();
+ dd.innerHTML='<option value="">Ngày</option>'+Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("");
+ mm.innerHTML='<option value="">Tháng</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join("");
+ yy.innerHTML='<option value="">Năm</option>'+Array.from({length:now-1929},(_,i)=>`<option>${now-i}</option>`).join("");
+})();
 
 /* ---------- ống xăm (SVG) ---------- */
 function tubeSVG(id){
@@ -210,14 +230,20 @@ function show(id){["vStart","vShake","vResult"].forEach(v=>{const e=$(v);e.hidde
 function cap(s){return s.trim().split(/\s+/).map(w=>w[0].toLocaleUpperCase("vi")+w.slice(1)).join(" ")}
 
 $("nameForm").onsubmit=async e=>{
- e.preventDefault();const n=$("name").value.trim();if(!n){$("name").focus();return}
- state.name=cap(n).slice(0,24);audioInit();
+ e.preventDefault();const n=$("name").value.trim(),err=$("err");err.hidden=true;
+ if(!n){$("name").focus();return}
+ const d=+$("dd").value,m=+$("mm").value,y=+$("yy").value,bd=new Date(y,m-1,d,12);
+ if(!d||!m||!y||bd.getMonth()!==m-1||bd>new Date()){err.textContent=!d||!m||!y?"Bạn chọn đủ ngày, tháng, năm sinh giúp mình nhé.":"Ngày sinh chưa đúng, bạn kiểm tra lại nhé.";err.hidden=false;return}
+ const ly=lunarYear(bd),chi=CHI[ly%12];
+ state.name=cap(n).slice(0,24);state.dob=`${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y}`;state.cc=canChi(ly);state.chi=chi;
+ state.lucky=1+((String(d)+String(m)+String(y)).split("").reduce((a,c)=>a+ +c,0)*7+d)%99;
+ audioInit();
  try{if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){const r=await DeviceMotionEvent.requestPermission();state.motion=r==="granted"}else state.motion="ondevicemotion" in window}catch(err){state.motion=false}
  startShake();
 };
 function startShake(){
  power=0;done=false;$("meter").style.width="0";$("tube").classList.remove("out","shake");
- $("shakeTitle").textContent=`${state.name} ơi, nghĩ về điều bạn mong cho năm 2027, rồi lắc thật mạnh nhé!`;
+ $("shakeTitle").textContent=`${state.name} (tuổi ${state.cc}) ơi, nghĩ về điều bạn mong cho năm 2027, rồi lắc thật mạnh nhé!`;
  $("shakeHint").textContent=state.motion?"Cầm chắc điện thoại và lắc mạnh vài cái":"Chạm và giữ vào ống xăm, hoặc bấm nút bên dưới";
  show("vShake");armIdle();
 }
@@ -246,13 +272,14 @@ function reveal(){
  try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
  let no;do{no=Math.floor(Math.random()*QUE.length)}while(no===lastNo&&QUE.length>1);lastNo=no;
  const q=QUE[no],areas={};Object.keys(AREA).forEach(k=>areas[k]=pick(AREA[k]));
- state.r={no:no+1,q,areas,color:pick(COLORS),num:1+Math.floor(Math.random()*99),month:pick(MONTHS)};
+ state.r={no:no+1,q,areas,color:pick(COLORS),num:state.lucky,month:pick(MONTHS)};
  setTimeout(()=>{chime();fill();show("vResult");bump();armIdle()},1100);
 }
 function fill(){
  const {no,q,areas,color,num,month}=state.r;
  $("rNo").textContent=`Quẻ số ${no}/${QUE.length}`;$("rBac").textContent=q.bac;$("rTitle").textContent=q.ten;
- $("rTo").textContent=`Gửi ${state.name} · Năm Đinh Mùi 2027`;
+ $("rTo").textContent=`Gửi ${state.name} · Sinh ngày ${state.dob}`;
+ const ag=$("rAge");ag.textContent="";const ab=document.createElement("b");ab.textContent=`Tuổi ${state.cc} gặp năm Đinh Mùi 2027: `;ag.append(ab,CHI_MSG[state.chi]);
  $("rP1").textContent=q.p[0];$("rP2").textContent=q.p[1];$("rGiai").textContent=q.g;
  const box=$("rAreas");box.textContent="";
  Object.entries(areas).forEach(([k,v])=>{const d=document.createElement("div");d.className="area";const b=document.createElement("b");b.textContent=k;const s=document.createElement("span");s.textContent=v;d.append(b,s);box.appendChild(d)});
@@ -277,9 +304,9 @@ async function makeImage(){
  x.font='600 30px "Be Vietnam Pro"';const bw=x.measureText(q.bac).width+40;x.fillStyle="#f2c14e";x.beginPath();x.roundRect(cx+cw-60-bw,cy+52,bw,54,10);x.fill();x.fillStyle="#7a0e14";x.textAlign="center";x.fillText(q.bac,cx+cw-60-bw/2,cy+90);
  let fs=150;x.font=`400 ${fs}px "Giao Long"`;while(x.measureText(q.ten).width>cw-120&&fs>70){fs-=6;x.font=`400 ${fs}px "Giao Long"`}
  x.fillStyle="#4a070b";x.fillText(q.ten,W/2,cy+260+6);x.fillStyle="#ffdf8a";x.fillText(q.ten,W/2,cy+260);
- x.fillStyle="#ffe9c2";x.font='400 32px "Be Vietnam Pro"';x.fillText(`Gửi ${state.name} · Năm Đinh Mùi 2027`,W/2,cy+362);
+ x.fillStyle="#ffe9c2";x.font='400 32px "Be Vietnam Pro"';x.fillText(`Gửi ${state.name} · Sinh ngày ${state.dob}`,W/2,cy+362);
  x.fillStyle="#fff6e2";x.font='italic 500 44px "Playfair Display"';x.fillText(q.p[0],W/2,cy+450);x.fillText(q.p[1],W/2,cy+510);
- let y=cy+590;x.fillStyle="#ffe9c2";x.font='400 32px "Be Vietnam Pro"';wrap(x,q.g,cw-140).forEach(l=>{x.fillText(l,W/2,y);y+=46});
+ let y=cy+580;x.font='400 30px "Be Vietnam Pro"';const agl=wrap(x,`Tuổi ${state.cc} gặp năm Đinh Mùi 2027: ${CHI_MSG[state.chi]}`,cw-180);const agh=agl.length*42+36;x.fillStyle="rgba(242,193,78,.14)";x.beginPath();x.roundRect(cx+60,y-40,cw-120,agh,18);x.fill();x.strokeStyle="rgba(242,193,78,.5)";x.lineWidth=2;x.stroke();x.fillStyle="#fff3dc";agl.forEach((l,i)=>x.fillText(l,W/2,y+i*42));y+=agh+30;x.fillStyle="#ffe9c2";x.font='400 32px "Be Vietnam Pro"';wrap(x,q.g,cw-140).forEach(l=>{x.fillText(l,W/2,y);y+=46});
  y+=20;x.textAlign="left";
  for(const [k,v] of Object.entries(areas)){x.fillStyle="rgba(0,0,0,.16)";x.beginPath();x.roundRect(cx+50,y-40,cw-100,74,16);x.fill();x.fillStyle="#ffdf8a";x.font='600 30px "Be Vietnam Pro"';x.fillText(k,cx+76,y+8);x.fillStyle="#fff";x.font='400 29px "Be Vietnam Pro"';const lines=wrap(x,v,cw-360);x.fillText(lines[0]+(lines.length>1?" "+lines.slice(1).join(" "):""),cx+290,y+8);y+=90}
  y+=10;const lw=(cw-100-40)/3;[["Màu may mắn",color],["Số may mắn",String(num)],["Tháng đẹp",month]].forEach(([a,b],i)=>{const lx=cx+50+i*(lw+20);x.strokeStyle="rgba(242,193,78,.6)";x.lineWidth=2;x.beginPath();x.roundRect(lx,y-34,lw,110,16);x.stroke();x.textAlign="center";x.fillStyle="#f6d3a6";x.font='400 26px "Be Vietnam Pro"';x.fillText(a,lx+lw/2,y+6);x.fillStyle="#fff";x.font='600 32px "Be Vietnam Pro"';x.fillText(b,lx+lw/2,y+52)});
@@ -311,7 +338,7 @@ function paint(){const c=getC();$("count").textContent=c?`${c} quẻ hôm nay`:"
 function bump(){try{localStorage.setItem(dayKey,getC()+1)}catch(e){}paint()}
 paint();
 function armIdle(){clearTimeout(idle);idle=setTimeout(reset,120000)}
-function reset(){clearTimeout(idle);state={};$("name").value="";$("modal").hidden=true;show("vStart")}
+function reset(){clearTimeout(idle);state={};$("name").value="";["dd","mm","yy"].forEach(i=>$(i).value="");$("modal").hidden=true;show("vStart")}
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{if($("vStart").hidden)armIdle()},{passive:true}));
 for(let i=0;i<10;i++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 40 40");s.classList.add("petal");s.innerHTML='<use href="#mai"/>';s.style.left=Math.random()*90+"vw";s.style.width=10+Math.random()*12+"px";s.style.opacity=.5+Math.random()*.4;s.style.setProperty("--dx",(Math.random()*140-70)+"px");s.style.animationDuration=9+Math.random()*10+"s";s.style.animationDelay=-Math.random()*18+"s";document.body.appendChild(s)}
 }

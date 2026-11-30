@@ -7,11 +7,12 @@
 | ![](docs/man-hinh-dau.png) | ![](docs/la-xam.png) | ![](docs/anh-la-xam.png) |
 
 ## Cách chơi
-1. Nhập tên, bấm **Bắt đầu lắc quẻ**. Trên iPhone và iPad, máy sẽ hỏi quyền dùng cảm biến chuyển động; khách bấm **Cho phép**.
+1. Nhập tên và **ngày tháng năm sinh (dương lịch)**, bấm **Bắt đầu lắc quẻ**. Game tự đổi sang năm âm lịch, có tính mốc Tết (sinh 20/01/1999 là tuổi Mậu Dần), rồi ra tuổi can chi. Trên iPhone và iPad, máy sẽ hỏi quyền dùng cảm biến chuyển động; khách bấm **Cho phép**.
 2. **Lắc điện thoại.** Ống xăm rung, có tiếng lạch cạch, thanh năng lượng đầy dần. Trên máy tính hoặc máy không có cảm biến, khách chạm và giữ vào ống xăm, hoặc bấm nút **Hoặc chạm vào đây để lắc**.
 3. Một que xăm bật ra, điện thoại rung nhẹ, tiếng chuông vang lên. Lá xăm hiện ra gồm:
    - số quẻ, mức quẻ (Đại Cát, Thượng Cát, Trung Cát hoặc Bình An), tên quẻ viết bằng font thư pháp Giao Long;
-   - lời "Gửi [tên] · Năm Đinh Mùi 2027" và hai câu thơ lục bát;
+   - lời "Gửi [tên] · Sinh ngày [dd/mm/yyyy]" và hai câu thơ lục bát;
+   - dòng **"Tuổi [can chi] gặp năm Đinh Mùi 2027"**, có lời riêng cho từng con giáp, tất cả đều là ý tốt (Hợi, Mão hợp năm Mùi theo tam hợp; Ngọ hợp theo lục hợp);
    - lời giải chung, rồi lời giải riêng cho 5 mặt: Tài lộc, Công việc, Gia đạo, Tình duyên, Sức khỏe;
    - màu may mắn, số may mắn, tháng đẹp và một lời nhắn;
    - ghi chú: *Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán.*
@@ -23,8 +24,9 @@
 
 ## Nội dung
 - **24 quẻ, tất cả đều là quẻ tốt**, để không khách nào nhận quẻ xấu ngày đầu năm. Mỗi quẻ có 2 câu lục bát đúng vần, lời giải và lời nhắn.
-- Lời giải cho 5 mặt, màu, số và tháng may mắn được chọn ngẫu nhiên từ các danh sách câu viết sẵn, nên hai người cùng rút một quẻ vẫn nhận lá xăm khác nhau.
-- Muốn sửa nội dung, sửa các mảng `QUE`, `AREA`, `COLORS`, `MONTHS` trong `index.html`.
+- **Số may mắn** được tính từ ngày sinh. Lời giải cho 5 mặt, màu và tháng may mắn được chọn ngẫu nhiên từ các danh sách câu viết sẵn, nên hai người cùng rút một quẻ vẫn nhận lá xăm khác nhau.
+- Muốn sửa nội dung, sửa các mảng `QUE`, `AREA`, `COLORS`, `MONTHS` và object `CHI_MSG` (lời theo tuổi) trong `index.html`.
+- Năm âm lịch được tính bằng lịch âm có sẵn trong trình duyệt (`Intl.DateTimeFormat` với lịch `chinese`). Nếu trình duyệt không hỗ trợ, game dùng năm dương lịch.
 
 ## Kỹ thuật
 - Toàn bộ game nằm trong một file `index.html` khoảng 105 KB, không cần máy chủ.
