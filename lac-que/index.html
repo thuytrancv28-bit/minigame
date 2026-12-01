@@ -80,6 +80,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
 .note{margin:0;font-size:13px;color:#f3c7a1;text-align:center;font-style:italic}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .row .btn{min-height:52px;font-size:16px;padding:10px}
+.mtoggle{background:none;border:1px solid #f2c14e66;color:var(--gold);border-radius:999px;padding:6px 16px;font:500 14px "Be Vietnam Pro",sans-serif;min-height:40px;cursor:pointer}
 .link{color:var(--gold2);font-size:15px}
 .foot{font-size:12px;color:#e9c09a;margin-top:10px;text-align:center}
 [hidden]{display:none!important}
@@ -137,6 +138,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
     <button class="btn alt" type="button" id="again">Lắc quẻ khác</button>
    </div>
    <button class="btn alt" type="button" id="next">Người tiếp theo</button>
+   <button class="mtoggle" type="button" id="mToggle" aria-pressed="true">Tắt nhạc</button>
    <a class="link" href="../thay-do-ai/">Ghé xin chữ Thầy Đồ AI →</a>
   </section>
  </main>
@@ -237,6 +239,20 @@ function loopLevel(on){if(!loopSrc)loopStart();if(loopGain)loopGain.gain.setTarg
 function loopStop(){if(loopSrc){const s=loopSrc,g=loopGain;try{g.gain.setTargetAtTime(0,actx.currentTime,.04);setTimeout(()=>{try{s.stop()}catch(e){}},250)}catch(e){}loopSrc=null;loopGain=null}}
 function playDrop(){if(!actx||!BUF.drop)return;try{const s=actx.createBufferSource();s.buffer=BUF.drop;s.connect(actx.destination);s.start()}catch(e){}}
 
+/* ---------- nhạc khi lá xăm hiện ra: đàn tranh ngũ cung ---------- */
+const PENTA=[293.66,329.63,392,440,493.88,587.33,659.25,783.99,880,987.77,1174.66];
+let musicOn=true,mBus=null,mT=null;
+function pluck(f,t,peak,dec){const sr=actx.sampleRate,N=Math.round(sr/f),len=Math.round(sr*dec),b=actx.createBuffer(1,len,sr),d=b.getChannelData(0),ring=new Float32Array(N);
+ for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;let p=0;for(let i=0;i<len;i++){const nx=(p+1)%N;const v=.5*(ring[p]+ring[nx])*.996;d[i]=ring[p];ring[p]=v;p=nx}
+ const src=actx.createBufferSource();src.buffer=b;const g=actx.createGain();g.gain.value=peak;src.connect(g);g.connect(mBus);src.start(t)}
+function musicStart(){
+ musicStop();if(!actx||!musicOn)return;actx.resume();mBus=actx.createGain();mBus.gain.value=.5;mBus.connect(actx.destination);
+ let t=actx.currentTime+.05;[0,1,2,3,5,6,8,10].forEach((n,i)=>pluck(PENTA[n],t+i*.07,.32,1.8));pluck(PENTA[0]/2,t,.3,2.4);
+ const mel=[5,4,3,2,3,5,4,3,2,1,0,1,2,4,3,2,1,0,2,3,2,1,0,0],dt=.36;let i=0;t+=1.3;
+ const sch=()=>{if(!mBus)return;while(t<actx.currentTime+.5){const n=mel[i%mel.length];pluck(PENTA[n],t,.26,1.6);if(i%4===0)pluck(PENTA[n]/2,t,.16,2);if(i%8===6)pluck(PENTA[n+2]||PENTA[n],t+dt/2,.12,1.2);i++;t+=dt*(i%8===0?2:1)}mT=setTimeout(sch,120)};sch();
+}
+function musicStop(){clearTimeout(mT);if(mBus){const b=mBus;try{b.gain.setTargetAtTime(0,actx.currentTime,.25)}catch(e){}setTimeout(()=>{try{b.disconnect()}catch(e){}},1200);mBus=null}}
+
 /* ---------- hiệu ứng: ống nghiêng dần, que trượt ra ---------- */
 const ease=t=>1-Math.pow(1-t,3),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function bounceY(t){const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375}
@@ -269,7 +285,7 @@ $("nameForm").onsubmit=async e=>{
  startShake();
 };
 function startShake(){
- power=0;acc=0;mile=0;holding=false;done=false;$("shakeLeft").textContent="";$("meter").style.width="0";resetTube();
+ power=0;acc=0;mile=0;holding=false;done=false;$("shakeLeft").textContent="";$("meter").style.width="0";resetTube();musicStop();
  $("shakeTitle").textContent=`${state.name} (tuổi ${state.cc}) ơi, nghĩ về điều bạn mong cho năm 2027, rồi lắc liên tục 6 giây nhé!`;
  $("shakeHint").textContent=state.motion?"Cầm chắc máy, lắc nhẹ cũng được":"Nhấn giữ ống xăm hoặc nút bên dưới đủ 6 giây";
  show("vShake");armIdle();
@@ -309,7 +325,7 @@ function reveal(){
  let no;do{no=Math.floor(Math.random()*QUE.length)}while(no===lastNo&&QUE.length>1);lastNo=no;
  const q=QUE[no],areas={};Object.keys(AREA).forEach(k=>areas[k]=pick(AREA[k]));
  state.r={no:no+1,q,areas,color:pick(COLORS),num:state.lucky,month:pick(MONTHS)};
- dropStick(()=>setTimeout(()=>{fill();show("vResult");bump();armIdle()},350));
+ dropStick(()=>setTimeout(()=>{fill();show("vResult");musicStart();bump();armIdle()},350));
 }
 function fill(){
  const {no,q,areas,color,num,month}=state.r;
@@ -369,6 +385,7 @@ $("share").onclick=async()=>{try{await navigator.share({files:[new File([shotBlo
 $("close").onclick=()=>$("modal").hidden=true;
 $("again").onclick=()=>startShake();
 $("next").onclick=reset;
+$("mToggle").onclick=()=>{musicOn=!musicOn;$("mToggle").textContent=musicOn?"Tắt nhạc":"Bật nhạc";$("mToggle").setAttribute("aria-pressed",musicOn);if(musicOn)musicStart();else musicStop()};
 
 /* ---------- booth ---------- */
 const dayKey="lacque-"+new Date().toISOString().slice(0,10);
@@ -377,7 +394,7 @@ function paint(){const c=getC();$("count").textContent=c?`${c} quẻ hôm nay`:"
 function bump(){try{localStorage.setItem(dayKey,getC()+1)}catch(e){}paint()}
 paint();
 function armIdle(){clearTimeout(idle);idle=setTimeout(reset,120000)}
-function reset(){clearTimeout(idle);loopStop();state={};$("name").value="";["dd","mm","yy"].forEach(i=>$(i).value="");$("modal").hidden=true;show("vStart")}
+function reset(){clearTimeout(idle);loopStop();musicStop();state={};$("name").value="";["dd","mm","yy"].forEach(i=>$(i).value="");$("modal").hidden=true;show("vStart")}
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{if($("vStart").hidden)armIdle()},{passive:true}));
 for(let i=0;i<10;i++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 40 40");s.classList.add("petal");s.innerHTML='<use href="#mai"/>';s.style.left=Math.random()*90+"vw";s.style.width=10+Math.random()*12+"px";s.style.opacity=.5+Math.random()*.4;s.style.setProperty("--dx",(Math.random()*140-70)+"px");s.style.animationDuration=9+Math.random()*10+"s";s.style.animationDelay=-Math.random()*18+"s";document.body.appendChild(s)}
 }
