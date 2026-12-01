@@ -19,7 +19,7 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
 3. **Thầy hỏi điều mong cầu:** *"À, [tên]! Cái tên đẹp lắm. Thế năm mới này, con đang muốn cầu điều gì?"*. Khách bấm một trong 8 lựa chọn (Sức khỏe, Tài lộc, Sự nghiệp, Học hành, Gia đạo, Tình duyên, Bình an, Để thầy chọn), hoặc nói và gõ nguyên một câu. Game tự nhận ra chủ đề từ từ khóa.
 4. **Thầy bình một câu theo chủ đề, rồi hỏi:** *"Con còn muốn cầu thêm gì không?"*. Câu này không bắt buộc.
 5. **Thầy viết:** tay cầm bút lông lướt trên tờ giấy đỏ, nét mực hiện theo đường bút.
-6. **Thầy mừng chữ xong:** thầy vuốt râu gật gù, rồi bật nhảy, chắp tay chúc Tết, chữ "Chúc Mừng Năm Mới!" hiện lên. Hoa mai, hoa đào rơi khắp màn hình và một chú dê nhỏ quàng khăn đỏ chạy ngang (năm Đinh Mùi). Cả đoạn khoảng 3,5 giây, và tự bỏ qua khi máy bật chế độ giảm chuyển động.
+6. **Thầy mừng chữ xong:** thầy vuốt râu gật gù, rồi nhấc hai tay khỏi bàn, đưa lên ngang ngực, xòe tay và giơ hai tay chào, người nhún nhẹ theo nhạc. Một đoạn nhạc Tết ngắn (tự soạn, ngũ cung, tiếng đàn tranh, trống, phách) vang lên, chữ "Chúc Mừng Năm Mới!" hiện ra, hoa mai và hoa đào rơi khắp màn hình. Cả đoạn khoảng 5 giây. Nút **Tắt tiếng thầy** tắt luôn nhạc. Đoạn này tự bỏ qua khi máy bật chế độ giảm chuyển động.
 7. **Thầy trao chữ:** thầy cất bút, đưa cuộn liễn ra. Tấm liễn bay từ tay thầy ra giữa màn hình, gồm chữ thư pháp, hai câu thơ lục bát, dòng "Thầy tặng [tên]" và triện son. Thầy đọc ý nghĩa chữ và lời chúc.
 8. **Các nút tiếp theo:**
    - **Chụp ảnh kỷ niệm với thầy:** mở camera trước. Ảnh được ghép vào khung 4:5 (1080×1350) có thầy đồ, bong bóng "Chúc mừng năm mới!", chữ thư pháp, câu thơ và lời chúc.
@@ -113,7 +113,7 @@ Khi chạy ngoài Claude, game tự chuyển sang **sổ chữ** (14 chữ có s
 
 - **Giọng thầy (giọng số 6):** mô hình Piper `vi_VN-vais1000-medium` (mã nguồn mở), xử lý qua ffmpeg `asetrate=0.80, atempo=1.12` để thành giọng ông cụ trầm. Thầy không đọc tên khách và câu thơ thành tiếng, vì hai phần này thay đổi theo từng khách. Chúng chỉ hiện trên màn hình.
 - **Phát âm thanh trên điện thoại:** dùng một thẻ `<audio>` duy nhất, không qua Web Audio, để iOS và Android không tắt tiếng sau câu đầu. Câu trả lời của thầy được phát ngay trong cú chạm của khách. Nếu trình duyệt vẫn chặn, nút **"Chạm để nghe thầy nói"** hiện ra.
-- **Nhân vật:** SVG gồm các nhóm `.head`, `.armL`, `.armR`, `.m-in` (miệng), `.lid` (mí mắt), chuyển động bằng CSS animation theo các class `talk`, `wave`, `nod`, `write`, `give`, `vuot` (vuốt râu), `vui` (bật nhảy chắp tay). Đoạn kết nằm trong hàm `chucTet()`.
+- **Nhân vật:** SVG gồm các nhóm `.head`, `.armL`, `.armR`, `.m-in` (miệng), `.lid` (mí mắt), chuyển động bằng CSS animation theo các class `talk`, `wave`, `nod`, `write`, `give`, `vuot` (vuốt râu), `mo` (giơ tay chào: tay có khớp vai `.vai`, khuỷu `.khuyu`, cổ tay `.co`, 3 kiểu bàn tay). Đoạn kết nằm trong hàm `chucTet()`.
 - **Ảnh kỷ niệm:** canvas 1080×1350, ảnh khách được cắt vừa khung (ưu tiên phần trên để giữ khuôn mặt). Thầy đồ được vẽ vào khung từ chính file SVG.
 
 ## 8. Lưu ý bản quyền
