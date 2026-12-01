@@ -20,7 +20,18 @@
    - màu may mắn, số may mắn, tháng đẹp;
    - khung cam **"FPT Telecom chúc bạn"** với một câu chúc có vần, kiểu câu nói cửa miệng ngày Tết, lồng ý kết nối. Ví dụ: *"Tiền vào như nước, mạng nhà chẳng chậm bước."*, *"Nhà có sóng khỏe, người trong nhà cũng khỏe."*;
    - ghi chú: *Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán.*
-   - Khi lá xăm lật ra, **nhạc đàn tranh ngũ cung** vang lên: một chuỗi nốt vút lên rồi giai điệu nhẹ chạy suốt lúc khách đọc quẻ. Nhạc tắt khi bấm Lắc quẻ khác hoặc Người tiếp theo. Nút **Tắt nhạc / Bật nhạc** nằm dưới các nút.
+   - Khi lá xăm lật ra có **nhạc**: một đoạn mở màn rồi nhạc nhẹ chạy suốt lúc khách đọc quẻ. Nhạc tắt khi bấm Lắc quẻ khác hoặc Người tiếp theo. Nút **Tắt nhạc / Bật nhạc** nằm dưới các nút.
+   - Có 6 mẫu nhạc. Chọn mẫu bằng cách thêm `?nhac=` vào cuối link (mặc định là A):
+
+     | Mẫu | Nhạc | Link |
+     |---|---|---|
+     | A | Đàn tranh khai xuân | `.../lac-que/` hoặc `?nhac=A` |
+     | B | Trống chiêng khai hội | `?nhac=B` |
+     | C | Chuông gió và sáo | `?nhac=C` |
+     | D | Pháo hoa trúng quẻ | `?nhac=D` |
+     | E | Đàn bầu ngân nga | `?nhac=E` |
+     | F | Không nhạc | `?nhac=F` |
+   - Trên iPhone, game phát kèm một đoạn âm thanh im lặng để vẫn nghe được nhạc khi máy đang gạt công tắc im lặng.
 4. Các nút tiếp theo:
    - **Lưu lá xăm:** ảnh dọc 1080×1920, có nút **Tải ảnh về**. Trên điện thoại có thêm nút **Chia sẻ ảnh** để gửi thẳng qua Zalo hoặc Facebook.
    - **Lắc quẻ khác:** lắc lại, không bao giờ ra trùng quẻ vừa nhận.
