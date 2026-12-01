@@ -101,6 +101,7 @@ form{width:100%;display:flex;flex-direction:column;gap:12px}
   <section id="vStart" class="fade" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px">
    <h1>Lắc quẻ</h1>
    <p class="sub">Đầu năm lắc một quẻ, xem năm Đinh Mùi 2027 của bạn có gì vui.</p>
+   <button class="mtoggle" type="button" id="lobbyBtn">Bật nhạc</button>
    <div class="tube" id="tube0" aria-hidden="true"></div>
    <form id="nameForm" autocomplete="off">
     <input class="inp" id="name" maxlength="24" placeholder="Nhập tên của bạn" aria-label="Tên của bạn" enterkeyhint="next">
@@ -260,6 +261,19 @@ const REVEAL={
  E(){let t=actx.currentTime+.1;const ph=[[P[4],.5],[P[5],.4,1],[P[4],.6,1],[P[2],.8],[P[3],.5,1],[P[2],.4],[P[0],1.2,1],[P[2],.5],[P[3],.5],[P[4],.6,1],[P[5],.4,1],[P[4],1.4,1]];let end=bau(ph,t);pluck(P[0]/2,t,.2,3);const loop=()=>{if(!mBus)return;if(actx.currentTime>end-1)end=bau(ph,end+.4);mT=setTimeout(loop,300)};loop()},
  F(){}
 };
+/* nhạc nền màn hình đầu: đàn tranh chậm + sáo ngân, nhỏ nhẹ */
+let lBus=null,lT=null;
+function lobbyStart(){
+ if(lBus||!actx||!musicOn||$("vStart").hidden)return;actx.resume();
+ const saved=mBus;lBus=actx.createGain();lBus.gain.value=.0001;lBus.connect(actx.destination);lBus.gain.setTargetAtTime(.32,actx.currentTime,.8);
+ const bus=lBus,pl=(f,t,p,d)=>{const sv=mBus;mBus=bus;pluck(f,t,p,d);mBus=sv};
+ const mel=[2,3,4,3,2,0,1,2,4,5,4,2,3,2,1,0],dt=.62;let i=0,t=actx.currentTime+.1;
+ const sch=()=>{if(lBus!==bus)return;while(t<actx.currentTime+.8){const n=mel[i%mel.length];pl(P[n],t,.22,2.2);if(i%4===0)pl(P[n]/2,t,.18,2.8);
+   if(i%8===3){const f=P[(n+2)%8]*2,o=actx.createOscillator(),g=actx.createGain(),lf=actx.createOscillator(),lg=actx.createGain();o.type="triangle";o.frequency.value=f;lf.frequency.value=5;lg.gain.value=f*.01;lf.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(bus);o.start(t);lf.start(t);o.stop(t+1.7);lf.stop(t+1.7)}
+   i++;t+=dt*(i%8===0?2:1)}lT=setTimeout(sch,200)};sch();
+ $("lobbyBtn").hidden=true;
+}
+function lobbyStop(){clearTimeout(lT);if(lBus){const b=lBus;try{b.gain.setTargetAtTime(0,actx.currentTime,.3)}catch(e){}setTimeout(()=>{try{b.disconnect()}catch(e){}},1500);lBus=null}}
 const NHAC=((new URLSearchParams(location.search).get("nhac")||"A").toUpperCase().match(/^[A-F]$/)||["A"])[0];
 function musicStart(){
  musicStop();if(!actx||!musicOn||NHAC==="F")return;actx.resume();mBus=actx.createGain();mBus.gain.value=.55;mBus.connect(actx.destination);
@@ -286,6 +300,9 @@ let state={},power=0,shaking=false,done=false,idle=null,lastNo=-1;
 function show(id){["vStart","vShake","vResult"].forEach(v=>{const e=$(v);e.hidden=v!==id;if(v===id){e.classList.remove("fade");void e.offsetWidth;e.classList.add("fade")}});window.scrollTo(0,0)}
 function cap(s){return s.trim().split(/\s+/).map(w=>w[0].toLocaleUpperCase("vi")+w.slice(1)).join(" ")}
 
+function lobbyKick(){if($("vStart").hidden)return;audioInit();const go=()=>{if(BUF.shake||actx)lobbyStart()};go()}
+["pointerdown","keydown","focusin"].forEach(ev=>$("vStart").addEventListener(ev,lobbyKick));
+$("lobbyBtn").onclick=e=>{e.preventDefault();musicOn=true;lobbyKick()};
 $("nameForm").onsubmit=async e=>{
  e.preventDefault();const n=$("name").value.trim(),err=$("err");err.hidden=true;
  if(!n){$("name").focus();return}
@@ -299,7 +316,7 @@ $("nameForm").onsubmit=async e=>{
  startShake();
 };
 function startShake(){
- power=0;acc=0;mile=0;holding=false;done=false;$("shakeLeft").textContent="";$("meter").style.width="0";resetTube();musicStop();
+ power=0;acc=0;mile=0;holding=false;done=false;$("shakeLeft").textContent="";$("meter").style.width="0";resetTube();musicStop();lobbyStop();
  $("shakeTitle").textContent=`${state.name} (tuổi ${state.cc}) ơi, nghĩ về điều bạn mong cho năm 2027, rồi lắc liên tục 6 giây nhé!`;
  $("shakeHint").textContent=state.motion?"Cầm chắc máy, lắc nhẹ cũng được":"Nhấn giữ ống xăm hoặc nút bên dưới đủ 6 giây";
  show("vShake");armIdle();
@@ -400,7 +417,7 @@ $("close").onclick=()=>$("modal").hidden=true;
 $("again").onclick=()=>startShake();
 $("next").onclick=reset;
 if(NHAC==="F")$("mToggle").hidden=true;
-$("mToggle").onclick=()=>{musicOn=!musicOn;$("mToggle").textContent=musicOn?"Tắt nhạc":"Bật nhạc";$("mToggle").setAttribute("aria-pressed",musicOn);if(musicOn)musicStart();else musicStop()};
+$("mToggle").onclick=()=>{musicOn=!musicOn;$("mToggle").textContent=musicOn?"Tắt nhạc":"Bật nhạc";$("mToggle").setAttribute("aria-pressed",musicOn);if(musicOn)musicStart();else{musicStop();lobbyStop()}};
 
 /* ---------- booth ---------- */
 const dayKey="lacque-"+new Date().toISOString().slice(0,10);
@@ -409,7 +426,7 @@ function paint(){const c=getC();$("count").textContent=c?`${c} quẻ hôm nay`:"
 function bump(){try{localStorage.setItem(dayKey,getC()+1)}catch(e){}paint()}
 paint();
 function armIdle(){clearTimeout(idle);idle=setTimeout(reset,120000)}
-function reset(){clearTimeout(idle);loopStop();musicStop();state={};$("name").value="";["dd","mm","yy"].forEach(i=>$(i).value="");$("modal").hidden=true;show("vStart")}
+function reset(){clearTimeout(idle);loopStop();musicStop();setTimeout(()=>{if(actx)lobbyStart()},400);state={};$("name").value="";["dd","mm","yy"].forEach(i=>$(i).value="");$("modal").hidden=true;show("vStart")}
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{if($("vStart").hidden)armIdle()},{passive:true}));
 for(let i=0;i<10;i++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 40 40");s.classList.add("petal");s.innerHTML='<use href="#mai"/>';s.style.left=Math.random()*90+"vw";s.style.width=10+Math.random()*12+"px";s.style.opacity=.5+Math.random()*.4;s.style.setProperty("--dx",(Math.random()*140-70)+"px");s.style.animationDuration=9+Math.random()*10+"s";s.style.animationDelay=-Math.random()*18+"s";document.body.appendChild(s)}
 }
