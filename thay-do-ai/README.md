@@ -36,6 +36,7 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
 | Giọng nói | 74 câu thoại thu sẵn bằng **giọng số 6** (ông đồ trầm), nhúng trong file. Miệng mở to hay nhỏ theo âm lượng của từng câu (tính sẵn 25 khung hình/giây). Chạy trên mọi máy, không cần internet để phát. |
 | Nghe khách nói | Có 3 cách, xem mục 5. |
 | Chọn chữ bằng AI | Khi chạy trong Claude, AI chọn 1 trong 29 chữ phù hợp với điều khách cầu, rồi viết 2 câu lục bát và lời chúc riêng có tên khách. Không có AI thì game dùng **sổ chữ** có sẵn: 14 chữ kèm thơ. |
+| Thiết kế liễn | Nền giấy lấy từ mẫu `tools/mau-lien.png` (đã xóa chữ mẫu, lưu ở `tools/nen-lien.png`): logo FPT Telecom, cành mai, mây, cánh hoa, viền đỏ đôi, sóng vàng, chữ dọc "Xuân Đinh Mùi", triện "Thầy Đồ AI". Game điền chữ, nét cọ, câu thơ và dòng "Thầy tặng [tên] · Xuân Đinh Mùi" vào đúng vị trí. Ảnh **Lưu ảnh chữ** dùng cùng thiết kế. |
 | Thư pháp | Font **Fz Thu Phap Giao Long** (bản rút gọn chỉ gồm chữ Việt, nhúng trong file). Có thêm nét cọ quét dưới chữ và hiệu ứng mực loang. |
 | Ảnh | Ghép bằng canvas ngay trên máy, không gửi ảnh khách đi đâu. |
 | Đếm lượt | Góc trên hiện "Đã cho N chữ hôm nay", lưu trên chính máy đó (localStorage). |
