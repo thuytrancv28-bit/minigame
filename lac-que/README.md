@@ -12,7 +12,7 @@
    - Ngừng lắc thì đồng hồ dừng (không tụt về 0); màn hình hiện "Đã lắc 3/6 giây. Lắc tiếp nhé!". Trong lúc lắc, màn hình đếm "Còn X giây".
    - Ở các mốc 1,5 / 3 / 4,5 giây có lời nhắc hồi hộp và máy rung nhẹ. Tiếng lạch cạch chạy suốt lúc lắc.
    - Trên máy tính hoặc máy không có cảm biến, khách **nhấn giữ** ống xăm hoặc nút **Hoặc nhấn giữ vào đây để lắc** đủ 6 giây.
-3. Một que xăm bật ra, điện thoại rung nhẹ, tiếng chuông vang lên. Lá xăm hiện ra gồm:
+3. Trong lúc lắc, ống xăm nghiêng dần như tay người lắc thật, que xăm trồi lên khỏi miệng ống. Đủ 6 giây thì que trượt ra, rơi xuống trước ống và nảy, kèm tiếng "cạch" thật, máy rung nhẹ. Lá xăm hiện ra gồm:
    - số quẻ, mức quẻ (Đại Cát, Thượng Cát, Trung Cát hoặc Bình An), tên quẻ viết bằng font thư pháp Giao Long;
    - lời "Gửi [tên] · Sinh ngày [dd/mm/yyyy]" và hai câu thơ lục bát;
    - dòng **"Tuổi [can chi] gặp năm Đinh Mùi 2027"**, có lời riêng cho từng con giáp, tất cả đều là ý tốt (Hợi, Mão hợp năm Mùi theo tam hợp; Ngọ hợp theo lục hợp);
@@ -41,7 +41,10 @@
 ## Kỹ thuật
 - Toàn bộ game nằm trong một file `index.html` khoảng 105 KB, không cần máy chủ.
 - **Nhận cú lắc:** dùng sự kiện `devicemotion`. Khi vector gia tốc giữa hai lần đọc liên tiếp thay đổi hơn 4 m/s², game coi là đang lắc. Thời gian đang lắc được cộng dồn tới `NEED = 6000` ms thì ra quẻ. iOS 13 trở lên phải xin quyền bằng `DeviceMotionEvent.requestPermission()` ngay trong cú bấm "Bắt đầu".
-- **Âm thanh:** tiếng que xăm va nhau và tiếng chuông đều được tạo bằng Web Audio, không cần file âm thanh.
+- **Âm thanh:** dùng tiếng thu âm thật từ file *Âm thanh gieo quẻ xin xăm* của **Vietnam Sound Library** (vietnamsoundlibrary.com).
+  - Tiếng lắc là đoạn từ giây 0,95 đến 4,07 của file gốc, cắt đúng khoảng lặng giữa hai nhịp tay để lặp liền mạch (lưu WAV 22 kHz để không có khoảng lặng như MP3). Tiếng to lên khi khách lắc và nhỏ dần khi khách dừng.
+  - Tiếng que rơi là đoạn ở giây 18,7.
+  - Cả hai được nhúng sẵn trong `index.html`. Chân trang có ghi nguồn "Âm thanh: Vietnam Sound Library".
 - **Font Giao Long:** bản rút gọn nhúng trong file. Xem lưu ý bản quyền trong [README của Thầy Đồ AI](../thay-do-ai/README.md#8-lưu-ý-bản-quyền).
 - Cảm biến chuyển động chỉ hoạt động khi trang chạy qua `https` (GitHub Pages đáp ứng điều này).
 - Game đếm số quẻ đã rút trong ngày và lưu ngay trên máy (localStorage).
