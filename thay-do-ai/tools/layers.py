@@ -1,9 +1,14 @@
+# -*- coding: utf-8 -*-
+"""Tách tranh ông đồ (tools/ong-do-goc.png) thành các lớp ảnh cho game: thân + án thư (đã vá kín phía sau tay, râu),
+đầu + râu, tay trái, tay phải cầm bút, mắt nhắm, miệng mở. Đầu ra: tools/build/L_*.webp (tỉ lệ 0,7 → khung 911x846).
+Chạy: python3 tools/layers.py"""
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
-src=np.array(Image.open('src.png').convert('RGB'))
+from _chung import vao, ra, tach_nen_do
+src=np.array(Image.open(vao('ong-do-goc.png')).convert('RGB'))
 H,W=src.shape[:2]
-fgA=np.array(Image.open('cut.png'))[...,3].astype(float)/255
+fgA=tach_nen_do(src)
 def poly(pts,blur=1.5):
     m=Image.new('L',(W,H),0);ImageDraw.Draw(m).polygon(pts,fill=255)
     return nd.gaussian_filter(np.array(m,float)/255,blur)
@@ -75,7 +80,7 @@ def save(rgb,a,name,box=None,scale=.7):
     im=Image.fromarray(np.dstack([rgb,(np.clip(a,0,1)*255).astype(np.uint8)]),'RGBA')
     if box: im=im.crop(box)
     im=im.resize((round(im.width*scale),round(im.height*scale)),Image.LANCZOS)
-    im.save(name,'WEBP',quality=84,method=6); return im
+    im.save(ra(name),'WEBP',quality=84,method=6); return im
 save(base,baseA,'L_base.webp')
 save(src,mh,'L_head.webp')
 save(src,ml,'L_armL.webp')
@@ -130,4 +135,5 @@ ma=np.zeros((H,W));cv2.ellipse(ma,(682,372),(50,26),0,0,360,1,-1);ma=nd.gaussian
 MOUTHBOX=(622,336,742,410)
 save(mo,ma,'L_mouth.webp',MOUTHBOX)
 import json
-json.dump({"W":W,"H":H,"EYEBOX":EYEBOX,"MOUTHBOX":MOUTHBOX},open('meta.json','w'))
+json.dump({"W":W,"H":H,"EYEBOX":EYEBOX,"MOUTHBOX":MOUTHBOX},open(ra('meta.json'),'w'))
+print('Đã ghi các lớp ảnh vào', ra(''))

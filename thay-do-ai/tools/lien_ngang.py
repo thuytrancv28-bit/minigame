@@ -1,8 +1,13 @@
-# Dựng nền liễn ngang (960x370) cho khung ảnh kỷ niệm từ các chi tiết của nền liễn dọc
+# -*- coding: utf-8 -*-
+"""Dựng nền liễn ngang (960x370) cho khung ảnh kỷ niệm từ các chi tiết của nền liễn dọc (tools/nen-lien.png):
+cành mai, logo FPT Telecom, mây, sóng, cánh hoa, triện. Đầu ra: tools/build/lien-ngang.webp, mai-goc.webp.
+Chạy sau nen_lien.py: python3 tools/lien_ngang.py"""
+import os
 import numpy as np, cv2
 from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as nd
-P=Image.open('nen_full.png').convert('RGB'); A=np.array(P).astype(float)
+from _chung import vao, ra
+P=Image.open(ra('nen-lien.png') if os.path.exists(ra('nen-lien.png')) else vao('nen-lien.png')).convert('RGB'); A=np.array(P).astype(float)
 W,H=960,370
 # nền giấy: lấy vùng giấy trống, kéo giãn + làm mịn
 cream=P.crop((300,560,700,900)).resize((W,H),Image.BICUBIC).filter(ImageFilter.GaussianBlur(10))
@@ -34,6 +39,6 @@ for im,pos in [(waves,(16,H-waves.height-14)),(cloudL,(28,150)),(cloudR,(W-cloud
 d=ImageDraw.Draw(canvas)
 d.rectangle([14,14,W-15,H-15],outline=(196,40,40,170),width=2); d.rectangle([22,22,W-23,H-23],outline=(196,40,40,110),width=1)
 d.line([(390,60),(390,H-60)],fill=(176,20,27,110),width=2)
-canvas.convert('RGB').save('ngang.png'); canvas.convert('RGB').save('lien-ngang.webp','WEBP',quality=88,method=6)
-maiTL_full=cut((30,30,300,282),1.0); maiTL_full.save('mai-goc.webp','WEBP',quality=88,method=6)
-import os;print(os.path.getsize('lien-ngang.webp'),os.path.getsize('mai-goc.webp'))
+canvas.convert('RGB').save(ra('lien-ngang.webp'),'WEBP',quality=88,method=6)
+maiTL_full=cut((30,30,300,282),1.0); maiTL_full.save(ra('mai-goc.webp'),'WEBP',quality=88,method=6)
+print('Đã ghi',ra('lien-ngang.webp'),'và mai-goc.webp')

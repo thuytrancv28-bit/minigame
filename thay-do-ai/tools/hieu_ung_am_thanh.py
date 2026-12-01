@@ -1,9 +1,10 @@
 import numpy as np, wave
+from _chung import ra
 from scipy.signal import butter, sosfilt
 SR=44100; rng=np.random.default_rng(3)
 def save(x,name):
     x=x/max(1e-9,np.max(np.abs(x)))*.9
-    w=wave.open(name,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
+    w=wave.open(ra(name),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 def bp(x,lo,hi,o=2): return sosfilt(butter(o,[lo,hi],btype='band',fs=SR,output='sos'),x)
 def env(n,a,r): t=np.arange(n)/SR; return np.minimum(1,t/a)*np.exp(-t/r)
 # A1: giấy mở cuộn sột soạt + cạch trục gỗ

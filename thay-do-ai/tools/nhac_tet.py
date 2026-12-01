@@ -1,5 +1,6 @@
 # Nhạc Tết ngắn tự soạn: giai điệu ngũ cung, tiếng gảy kiểu đàn tranh (Karplus-Strong), trống + phách
 import numpy as np, wave
+from _chung import ra
 SR=44100; BPM=150; B=60/BPM
 rng=np.random.default_rng(7)
 def note(m): return 440*2**((m-69)/12)
@@ -41,5 +42,5 @@ d=int(.09*SR); rev=mix.copy()
 for k,g in [(1,.28),(2,.16),(3,.09)]: rev[k*d:]+=mix[:-k*d]*g
 fade=np.ones(total); fl=int(.5*SR); fade[-fl:]=np.linspace(1,0,fl)
 out=rev*fade; out=out/np.max(np.abs(out))*.85
-w=wave.open('nhac-tet.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR)
+w=wave.open(ra('nhac-tet.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR)
 w.writeframes((out*32767).astype('<i2').tobytes());w.close()

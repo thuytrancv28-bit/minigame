@@ -8,3 +8,5 @@
 Chơi ngay: https://thuytrancv28-bit.github.io/minigame/
 
 Deploy: dùng `render.yaml` (Render Blueprint, static site) hoặc kéo thả thư mục `thay-do-ai` vào Netlify Drop.
+
+- **Tài liệu dự án Thầy Đồ AI:** [docs/TAI-LIEU-DU-AN.md](docs/TAI-LIEU-DU-AN.md)

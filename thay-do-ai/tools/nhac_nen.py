@@ -1,5 +1,6 @@
 # Nhạc nền đàn tranh thong thả, ngũ cung, lặp liền mạch (tự soạn)
 import numpy as np, wave
+from _chung import ra
 SR=32000; BPM=72; B=60/BPM
 rng=np.random.default_rng(11)
 def note(m): return 440*2**((m-69)/12)
@@ -41,5 +42,5 @@ L=total; tail=mix[L:L+SR*4].copy(); mix=mix[:L]; mix[:len(tail)]+=tail
 rev=mix.copy(); d=int(.11*SR)
 for k,g in [(1,.3),(2,.18),(3,.1),(4,.06)]: rev+=np.roll(mix,k*d)*g
 out=rev/np.max(np.abs(rev))*.8
-w=wave.open('bg.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype('<i2').tobytes());w.close()
+w=wave.open(ra('bg.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype('<i2').tobytes());w.close()
 print(L/SR)
