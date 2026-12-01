@@ -21,6 +21,7 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
 5. **Thầy viết:** tay cầm bút lông lướt trên tờ giấy đỏ, nét mực hiện theo đường bút.
 6. **Thầy mừng chữ xong:** thầy đặt bút xuống, đưa tay lên vuốt râu ba nhịp (dùng tranh thứ hai `tools/ong-do-vuot-rau.png`, căn khớp với tranh gốc). Một đoạn nhạc Tết ngắn (tự soạn, ngũ cung, tiếng đàn tranh, trống, phách) vang lên, chữ "Chúc Mừng Năm Mới!" hiện ra, hoa mai và hoa đào rơi khắp màn hình. Cả đoạn khoảng 3,2 giây. Nút **Tắt tiếng thầy** tắt luôn nhạc. Đoạn này tự bỏ qua khi máy bật chế độ giảm chuyển động.
 7. **Thầy trao chữ:** thầy cất bút, đưa cuộn liễn ra. Tấm liễn bay từ tay thầy ra giữa màn hình, gồm chữ thư pháp, hai câu thơ lục bát, dòng "Thầy tặng [tên]" và triện son. Thầy đọc ý nghĩa chữ và lời chúc.
+   Tấm liễn bay ra ở dạng cuộn, bung từ trên xuống (trục dưới chạy theo), rồi chữ thư pháp hiện dần từng chữ cái theo nét cọ. Sau đó mới hiện câu thơ, dòng tặng, triện son và các nút.
 8. **Các nút tiếp theo:**
    - **Chụp ảnh kỷ niệm với thầy:** mở camera trước. Ảnh được ghép vào khung 4:5 (1080×1350) có thầy đồ, bong bóng "Chúc mừng năm mới!", chữ thư pháp, câu thơ và lời chúc.
    - **Lưu ảnh chữ:** ảnh dọc 1080×1440, chỉ có tấm liễn.
@@ -38,6 +39,7 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
 | Thư pháp | Font **Fz Thu Phap Giao Long** (bản rút gọn chỉ gồm chữ Việt, nhúng trong file). Có thêm nét cọ quét dưới chữ và hiệu ứng mực loang. |
 | Ảnh | Ghép bằng canvas ngay trên máy, không gửi ảnh khách đi đâu. |
 | Đếm lượt | Góc trên hiện "Đã cho N chữ hôm nay", lưu trên chính máy đó (localStorage). |
+| Âm thanh | Nhạc nền đàn tranh thong thả (tự soạn, ngũ cung, lặp 53 giây) phát bằng Web Audio, tự nhỏ lại khi thầy nói hoặc khi phát nhạc đoạn kết. Nút **Tắt nhạc** ở góc trên. Có tiếng "tách" nhẹ khi bấm nút. |
 | Tiện ích booth | Nút **Toàn màn hình** và nút **Tắt/Bật tiếng thầy**. Có hiệu ứng hoa mai rơi, và tắt bớt chuyển động khi máy bật chế độ giảm chuyển động. |
 
 ### 29 chữ thầy cho
