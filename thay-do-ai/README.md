@@ -19,7 +19,7 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
 3. **Thầy hỏi điều mong cầu:** *"À, [tên]! Cái tên đẹp lắm. Thế năm mới này, con đang muốn cầu điều gì?"*. Khách bấm một trong 8 lựa chọn (Sức khỏe, Tài lộc, Sự nghiệp, Học hành, Gia đạo, Tình duyên, Bình an, Để thầy chọn), hoặc nói và gõ nguyên một câu. Game tự nhận ra chủ đề từ từ khóa.
 4. **Thầy bình một câu theo chủ đề, rồi hỏi:** *"Con còn muốn cầu thêm gì không?"*. Câu này không bắt buộc.
 5. **Thầy viết:** tay cầm bút lông lướt trên tờ giấy đỏ, nét mực hiện theo đường bút.
-6. **Thầy mừng chữ xong:** thầy đưa tay lên vuốt râu, gật gù. Một đoạn nhạc Tết ngắn (tự soạn, ngũ cung, tiếng đàn tranh, trống, phách) vang lên, chữ "Chúc Mừng Năm Mới!" hiện ra, hoa mai và hoa đào rơi khắp màn hình. Cả đoạn khoảng 2,7 giây. Nút **Tắt tiếng thầy** tắt luôn nhạc. Đoạn này tự bỏ qua khi máy bật chế độ giảm chuyển động.
+6. **Thầy mừng chữ xong:** thầy đặt bút xuống, đưa tay lên vuốt râu ba nhịp (dùng tranh thứ hai `tools/ong-do-vuot-rau.png`, căn khớp với tranh gốc). Một đoạn nhạc Tết ngắn (tự soạn, ngũ cung, tiếng đàn tranh, trống, phách) vang lên, chữ "Chúc Mừng Năm Mới!" hiện ra, hoa mai và hoa đào rơi khắp màn hình. Cả đoạn khoảng 3,2 giây. Nút **Tắt tiếng thầy** tắt luôn nhạc. Đoạn này tự bỏ qua khi máy bật chế độ giảm chuyển động.
 7. **Thầy trao chữ:** thầy cất bút, đưa cuộn liễn ra. Tấm liễn bay từ tay thầy ra giữa màn hình, gồm chữ thư pháp, hai câu thơ lục bát, dòng "Thầy tặng [tên]" và triện son. Thầy đọc ý nghĩa chữ và lời chúc.
 8. **Các nút tiếp theo:**
    - **Chụp ảnh kỷ niệm với thầy:** mở camera trước. Ảnh được ghép vào khung 4:5 (1080×1350) có thầy đồ, bong bóng "Chúc mừng năm mới!", chữ thư pháp, câu thơ và lời chúc.
