@@ -155,6 +155,8 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05
 .lien.choChu .swash{clip-path:inset(0 100% 0 0);opacity:0}
 .lien.choChu .loi,.lien.choChu .tang,.lien.choChu .seal{opacity:0}
 .musicBtn[aria-pressed="false"]{opacity:.6}
+.musicHint{margin:18px 0 0;color:var(--gold2);font-size:15px;opacity:.85;animation:micpulse 1.6s ease-in-out infinite;border-radius:999px;display:inline-block;padding:6px 14px;border:1px dashed #f2c14e88}
+
 @media(prefers-reduced-motion:reduce){.petal{display:none}.thay *,.fade,.msg{animation:none}.lien.fly{transition:none}.lien .paper,.lien .rod,.chu .k{transition:none!important;animation:none!important;clip-path:none!important;transform:none!important;-webkit-mask:none!important;mask:none!important}.burst,.chuctet{display:none}}
 </style>
 </head>
@@ -199,6 +201,7 @@ h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05
     <h1>Thầy Đồ AI cho chữ</h1>
     <p class="lead">Ngồi xuống trò chuyện với thầy đồ. Thầy hỏi tên, hỏi điều con mong cầu, rồi tự tay viết một chữ và trao tận tay con.</p>
     <button class="btn" id="goChat" type="button">Gặp thầy đồ</button>
+    <p class="musicHint" id="musicHint" hidden>♪ Chạm vào màn hình để nghe nhạc</p>
    </div>
    <div id="vChat" hidden>
     <div class="log" id="log" aria-live="polite"></div>
@@ -625,7 +628,12 @@ function duck(){if(!bgGain)return;const busy=(!AU.paused&&!AU.ended)||(!MU.pause
 ["play","playing","pause","ended"].forEach(ev=>{AU.addEventListener(ev,duck);MU.addEventListener(ev,duck)});
 function tach(){const a=ac();if(!a||!musicOn&&!voiceOn)return;try{const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.setValueAtTime(1650,t);o.frequency.exponentialRampToValueAtTime(900,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.08)}catch(e){}}
 document.addEventListener("pointerdown",e=>{if(e.target.closest("button,.chip"))tach()},true);
-$("musicBtn").onclick=()=>{musicOn=!musicOn;$("musicBtn").textContent=musicOn?"Tắt nhạc":"Bật nhạc";$("musicBtn").setAttribute("aria-pressed",musicOn);if(musicOn)startBg();else{duck();setTimeout(()=>{if(!musicOn)stopBg()},900)}};
+/* bật nhạc nền sớm nhất có thể: thử ngay khi mở trang; nếu trình duyệt chặn thì bật ở lần chạm đầu tiên */
+function nhacHint(){const h=$("musicHint");if(!h)return;h.hidden=!musicOn||!!(AC&&AC.state==="running"&&bgSrc)}
+function moNhac(){ac();startBg().then(nhacHint);if(AC)AC.resume().then(nhacHint).catch(()=>{})}
+["pointerdown","keydown","touchend"].forEach(ev=>document.addEventListener(ev,moNhac,{capture:true,passive:true}));
+(()=>{ac();if(AC){AC.onstatechange=nhacHint;startBg().then(nhacHint)}setTimeout(nhacHint,700)})();
+$("musicBtn").onclick=()=>{musicOn=!musicOn;$("musicBtn").textContent=musicOn?"Tắt nhạc":"Bật nhạc";$("musicBtn").setAttribute("aria-pressed",musicOn);if(musicOn)startBg().then(nhacHint);else{duck();setTimeout(()=>{if(!musicOn)stopBg()},900)}nhacHint()};
 $("tapVoice").onclick=()=>{$("tapVoice").hidden=true;const c=tapCb;tapCb=null;c&&c()};
 $("goChat").onclick=()=>{unlockAudio();unlockMusic();ac();startBg();startChat()};
 $("again").onclick=async()=>{hush();$("ov").hidden=true;me("Thầy cho con xin thêm một chữ nữa ạ.");compose('<p class="wait">Thầy đang hạ bút…</p>');await thay("Được, thầy viết thêm cho con một chữ nữa.",null,"again");write()};
