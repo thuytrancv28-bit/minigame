@@ -21,12 +21,13 @@
    - màu may mắn, số may mắn, tháng đẹp;
    - khung cam **"FPT Telecom chúc bạn"** với một câu chúc có vần, kiểu câu nói cửa miệng ngày Tết, lồng ý kết nối. Ví dụ: *"Tiền vào như nước, mạng nhà chẳng chậm bước."*, *"Nhà có sóng khỏe, người trong nhà cũng khỏe."*;
    - ghi chú: *Nội dung quẻ chỉ mang tính giải trí đầu xuân, không mang ý nghĩa tâm linh hay dự đoán.*
-   - Khi lá xăm lật ra có **nhạc**: một đoạn mở màn rồi nhạc nhẹ chạy suốt lúc khách đọc quẻ. Nhạc tắt khi bấm Lắc quẻ khác hoặc Người tiếp theo. Nút **Tắt nhạc / Bật nhạc** nằm dưới các nút.
-   - Có 6 mẫu nhạc. Chọn mẫu bằng cách thêm `?nhac=` vào cuối link (mặc định là A):
+   - Khi lá xăm lật ra có **nhạc**: mặc định là bài nhạc nền Tết (giống màn hình đầu), phát tiếp suốt lúc khách đọc quẻ. Nhạc tắt khi bấm Lắc quẻ khác hoặc Người tiếp theo. Nút **Tắt nhạc / Bật nhạc** nằm dưới các nút.
+   - Muốn đổi sang mẫu nhạc tự soạn, thêm `?nhac=` vào cuối link:
 
      | Mẫu | Nhạc | Link |
      |---|---|---|
-     | A | Đàn tranh khai xuân | `.../lac-que/` hoặc `?nhac=A` |
+     | (mặc định) | Bài nhạc nền Tết của AudioBay, giống màn hình đầu | `.../lac-que/` |
+     | A | Đàn tranh khai xuân | `?nhac=A` |
      | B | Trống chiêng khai hội | `?nhac=B` |
      | C | Chuông gió và sáo | `?nhac=C` |
      | D | Pháo hoa trúng quẻ | `?nhac=D` |
