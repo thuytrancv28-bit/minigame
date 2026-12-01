@@ -2,13 +2,14 @@
 
 Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm thương mại GO!. Khách trò chuyện với một ông đồ hoạt hình. Thầy hỏi tên và điều khách mong cầu, rồi tự tay viết một chữ thư pháp và trao tấm liễn cho khách. Khách có thể chụp ảnh kỷ niệm cùng thầy, kèm khung ảnh có chữ và lời chúc.
 
+- **Tài liệu dự án đầy đủ:** [../docs/TAI-LIEU-DU-AN.md](../docs/TAI-LIEU-DU-AN.md)
 - **Bản chạy chính (có AI):** https://claude.ai/artifact/FKGBWJ7DEDmwrUKCEH84h1
 - **Link công khai (GitHub Pages, không cần đăng nhập):** https://thuytrancv28-bit.github.io/minigame/
 - **Bản deploy tĩnh:** thư mục này (`index.html`), chạy trên Render, Netlify hoặc GitHub Pages.
 
 | Màn hình chờ | Trò chuyện | Trao chữ | Ảnh kỷ niệm |
 |---|---|---|---|
-| ![](docs/images/man-hinh-cho.png) | ![](docs/images/tro-chuyen.png) | ![](docs/images/trao-chu.png) | ![](docs/images/anh-ky-niem.jpg) |
+| ![](docs/images/man-hinh-cho.jpg) | ![](docs/images/tro-chuyen.jpg) | ![](docs/images/trao-chu.jpg) | ![](docs/images/anh-ky-niem.jpg) |
 
 ---
 
@@ -67,17 +68,20 @@ Toàn bộ lời thoại và ý nghĩa từng chữ nằm trong [`tools/lines.py
 
 ```
 thay-do-ai/
-├── index.html          # Toàn bộ game trong 1 file: HTML, CSS, JS, SVG nhân vật, font, giọng nói
-├── README.md           # Tài liệu này
-├── ../render.yaml      # Cấu hình deploy Render (ở gốc repo)
+├── index.html          # Toàn bộ game trong 1 file: HTML, CSS, JS, lớp ảnh nhân vật, font, giọng nói, nhạc
+├── README.md           # Ghi chú kỹ thuật này
 ├── netlify.toml        # Cấu hình deploy Netlify
-├── tools/
-│   ├── lines.py        # Kịch bản: 29 chữ + ý nghĩa, lời thoại theo chủ đề, câu chúc
-│   └── build_voice.py  # Dựng lại 74 file giọng và gắn vào index.html
-└── docs/images/        # Ảnh chụp màn hình
+├── docs/images/        # Ảnh chụp màn hình
+└── tools/              # Script + ảnh gốc dựng lại tài nguyên (xem docs/TAI-LIEU-DU-AN.md mục 9)
+    ├── lines.py, tam_trang.py, build_voice.py          # lời thoại, câu an ủi, thu giọng
+    ├── layers.py, frame2.py                            # tách tranh ông đồ, khung vuốt râu
+    ├── nen_lien.py, lien_ngang.py                      # nền liễn dọc, liễn ngang
+    ├── nhac_nen.py, nhac_tet.py, hieu_ung_am_thanh.py  # nhạc và hiệu ứng
+    ├── nhung_tai_nguyen.py, _chung.py                  # gắn tài nguyên vào index.html
+    └── ong-do-goc.png, ong-do-vuot-rau.png, mau-lien.png, nen-lien.png
 ```
 
-`index.html` nặng khoảng 2,4 MB vì chứa sẵn giọng nói và font. Game không cần máy chủ (backend) và không gọi ra ngoài, trừ Google Fonts.
+`index.html` nặng khoảng 4,4 MB vì chứa sẵn giọng nói, nhạc, ảnh và font. Game không cần máy chủ và không gọi ra ngoài, trừ Google Fonts.
 
 ## 4. Chạy và deploy
 
