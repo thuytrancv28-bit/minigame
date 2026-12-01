@@ -39,7 +39,7 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
 | Thư pháp | Font **Fz Thu Phap Giao Long** (bản rút gọn chỉ gồm chữ Việt, nhúng trong file). Có thêm nét cọ quét dưới chữ và hiệu ứng mực loang. |
 | Ảnh | Ghép bằng canvas ngay trên máy, không gửi ảnh khách đi đâu. |
 | Đếm lượt | Góc trên hiện "Đã cho N chữ hôm nay", lưu trên chính máy đó (localStorage). |
-| Âm thanh | Nhạc nền đàn tranh thong thả (tự soạn, ngũ cung, lặp 53 giây) phát bằng Web Audio. Game thử phát ngay khi mở trang; trình duyệt chặn thì nhạc bật ở lần chạm đầu tiên (màn hình chờ có dòng nhắc "Chạm vào màn hình để nghe nhạc"). Nhạc tự nhỏ lại khi thầy nói hoặc khi phát nhạc đoạn kết. Nút **Tắt nhạc** ở góc trên. Có tiếng "tách" nhẹ khi bấm nút. |
+| Âm thanh | Nhạc nền đàn tranh thong thả (tự soạn, ngũ cung, lặp 53 giây) phát bằng Web Audio. Game thử phát ngay khi mở trang; trình duyệt chặn thì nhạc bật ở lần chạm đầu tiên (màn hình chờ có dòng nhắc "Chạm vào màn hình để nghe nhạc"). Nhạc tự nhỏ lại khi thầy nói hoặc khi phát nhạc đoạn kết. Nút **Tắt nhạc** ở góc trên. Có tiếng "tách" nhẹ khi bấm nút. Lúc liễn mở có tiếng gió vút và chiêng, mỗi chữ cái hiện ra là một nốt đàn tranh đi lên, viết xong rải 4 nốt kết. Nút **Tắt nhạc** tắt cả nhạc nền lẫn các tiếng này nếu đồng thời tắt tiếng thầy. |
 | Tiện ích booth | Nút **Toàn màn hình** và nút **Tắt/Bật tiếng thầy**. Có hiệu ứng hoa mai rơi, và tắt bớt chuyển động khi máy bật chế độ giảm chuyển động. |
 
 ### 29 chữ thầy cho
