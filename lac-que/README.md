@@ -7,7 +7,7 @@
 | ![](docs/man-hinh-dau.png) | ![](docs/la-xam.png) | ![](docs/anh-la-xam.png) |
 
 ## Cách chơi
-0. **Màn hình đầu có nhạc nền nhẹ** (đàn tranh chậm, sáo ngân). Trình duyệt không cho tự phát âm thanh nên nhạc bắt đầu ngay khi khách chạm vào màn hình lần đầu, ví dụ bấm vào ô tên. Có thêm nút nhỏ **Bật nhạc**. Nhạc nhỏ dần khi bấm Bắt đầu lắc quẻ và trở lại khi bấm Người tiếp theo.
+0. **Màn hình đầu có nhạc nền Tết** (bài *Nhạc Nền Tạo Không Khí Tết Cho Video* của AudioBay, file `nhac-nen.mp3`, lặp lại). Trình duyệt không cho tự phát âm thanh nên nhạc bắt đầu ngay khi khách chạm vào màn hình lần đầu, ví dụ bấm vào ô tên. Có thêm nút nhỏ **Bật nhạc**. Nhạc nhỏ dần khi bấm Bắt đầu lắc quẻ và trở lại khi bấm Người tiếp theo.
 1. Nhập tên và **ngày tháng năm sinh (dương lịch)**, bấm **Bắt đầu lắc quẻ**. Game tự đổi sang năm âm lịch, có tính mốc Tết (sinh 20/01/1999 là tuổi Mậu Dần), rồi ra tuổi can chi. Trên iPhone và iPad, máy sẽ hỏi quyền dùng cảm biến chuyển động; khách bấm **Cho phép**.
 2. **Lắc điện thoại liên tục, cộng dồn đủ 6 giây** thì mới ra quẻ. Lắc nhẹ cũng được tính.
    - Ngừng lắc thì đồng hồ dừng (không tụt về 0); màn hình hiện "Đã lắc 3/6 giây. Lắc tiếp nhé!". Trong lúc lắc, màn hình đếm "Còn X giây".
