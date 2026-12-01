@@ -17,6 +17,8 @@ import argparse, base64, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lines import LINES  # noqa: E402
+from tam_trang import LINES as LINES_TAM_TRANG  # noqa: E402
+LINES = {**LINES, **LINES_TAM_TRANG}
 
 # Giọng số 6: giọng nữ vais1000 hạ trầm thành giọng ông cụ
 VOICE_FILTER = "asetrate=22050*0.80,aresample=22050,atempo=1.12,highpass=f=70,loudnorm=I=-16:TP=-1.5"

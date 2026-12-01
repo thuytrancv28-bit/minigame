@@ -28,12 +28,17 @@ Mini-game tương tác cho booth Tết của FPT Telecom tại các trung tâm t
    - **Xin chữ khác:** thầy viết thêm một chữ khác cho cùng khách.
    - **Người tiếp theo:** quay về màn hình chờ. Nếu 2 phút không ai chạm vào, game cũng tự quay về.
 
+### Khi khách đang buồn, mệt, lo…
+Game nhận ra tâm trạng trong câu khách nói hoặc gõ (có dấu hay không dấu đều được): **buồn**, **mệt/áp lực**, **lo lắng**, **xui/thất bại/mất việc**, **chia tay/thất tình**, **ốm đau**. Khi đó thầy nói một câu an ủi thay cho câu bình chủ đề (thu sẵn 2 câu cho mỗi tâm trạng, khách nhắc lại thì thầy nói câu thứ hai), rồi chọn chữ giúp an lòng kèm thơ lục bát và lời chúc riêng, ví dụ buồn: An, Tâm, Hạnh Phúc; mệt: An, Nhẫn, Khang.
+Nếu khách gõ những câu rất nặng (muốn chết, không muốn sống…), thầy nói nhẹ nhàng, khuyên khách tìm người tin cậy để chia sẻ, hiện số **Đường dây nóng Ngày Mai 096 306 1414** (13:00–20:30, thứ Tư đến Chủ nhật) và số khẩn cấp **115**, cho chữ An và không bung pháo hoa chúc mừng.
+Toàn bộ từ khóa, câu an ủi và thơ nằm trong [`tools/tam_trang.py`](tools/tam_trang.py); câu thoại mới được thu bằng đúng giọng thầy qua `tools/build_voice.py`.
+
 ## 2. Tính năng chính
 
 | Hạng mục | Chi tiết |
 |---|---|
 | Nhân vật | Ông đồ là tranh vẽ chân thực, tách thành các lớp ảnh (thân và án thư, đầu và râu, tay trái, tay phải cầm bút, mắt nhắm, miệng mở) đặt trong SVG. Cử động: thở, chớp mắt, mở miệng theo giọng, lắc đầu khi nói, gật đầu, vẫy tay, tay viết chữ, tay trao liễn, vuốt râu. |
-| Giọng nói | 74 câu thoại thu sẵn bằng **giọng số 6** (ông đồ trầm), nhúng trong file. Miệng mở to hay nhỏ theo âm lượng của từng câu (tính sẵn 25 khung hình/giây). Chạy trên mọi máy, không cần internet để phát. |
+| Giọng nói | 99 câu thoại thu sẵn bằng **giọng số 6** (ông đồ trầm), nhúng trong file. Miệng mở to hay nhỏ theo âm lượng của từng câu (tính sẵn 25 khung hình/giây). Chạy trên mọi máy, không cần internet để phát. |
 | Nghe khách nói | Có 3 cách, xem mục 5. |
 | Chọn chữ bằng AI | Khi chạy trong Claude, AI chọn 1 trong 29 chữ phù hợp với điều khách cầu, rồi viết 2 câu lục bát và lời chúc riêng có tên khách. Không có AI thì game dùng **sổ chữ** có sẵn: 14 chữ kèm thơ. |
 | Thiết kế liễn | Nền giấy lấy từ mẫu `tools/mau-lien.png` (đã xóa chữ mẫu, lưu ở `tools/nen-lien.png`): logo FPT Telecom, cành mai, mây, cánh hoa, viền đỏ đôi, sóng vàng, chữ dọc "Xuân Đinh Mùi", triện "Thầy Đồ AI". Game điền chữ, nét cọ, câu thơ và dòng "Thầy tặng [tên] · Xuân Đinh Mùi" vào đúng vị trí. Ảnh **Lưu ảnh chữ** dùng cùng thiết kế. Khung **ảnh kỷ niệm** dùng liễn ngang cùng phong cách (dựng bằng `tools/lien_ngang.py`) và cành mai thật ở hai góc ảnh. |
